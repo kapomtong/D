@@ -1,4 +1,4 @@
-// api/submit.js - โค้ดหลังบ้านเชื่อมต่อฐานข้อมูล Firebase Realtime Database แบบ REST API ความเร็วสูง
+// api/submit.js - ระบบประมวลผลส่งแพ็กเก็ตข้อมูลคู่ขนานความเร็วสูงผ่านสถาปัตยกรรม Vercel Serverless REST API
 
 const FIREBASE_DB_URL = "https://shop-25ffb-default-rtdb.asia-southeast1.firebasedatabase.app";
 
@@ -28,13 +28,13 @@ async function getGlobalCounter() {
         return await res.json() || 0;
     } catch (e) { return 0; }
 }
-async function increaseGlobalCounter() {
+async function increaseGlobalCounter(amount = 1) {
     try {
         let cur = await getGlobalCounter();
         await fetch(`${FIREBASE_DB_URL}/ngl_global_counter.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(cur + 1)
+            body: JSON.stringify(cur + amount)
         });
     } catch (e) {}
 }
@@ -60,14 +60,14 @@ export default async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
     if (req.method === 'OPTIONS') return res.status(200).end();
-    if (req.method !== 'POST') return res.status(405).json({ error: 'รูปแบบคำขอไม่ถูกต้อง' });
+    if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
 
     try {
         const { action, username, question, deviceId, key, targetKey, requestedMode, isFirstPacket, shutdownStatus } = req.body;
 
         const isSystemShutdownActive = await getMaintenanceStatus();
         
-        // ด่านเช็กสถานะบำรุงรักษาหน้าบ้าน (เพิ่มฟังก์ชันตรวจสิทธิ์บายพาสคีย์ชื่อ Poom)
+        // ฟังก์ชันบายพาสตรวจสอบสิทธิ์เกตเวย์ปิดปรับปรุงสิทธิ์พิเศษสำหรับคีย์ 'Poom'
         if (action === 'check_maintenance') {
             if (key === 'Poom' || key === 'admin' || key === 'mhon') {
                 return res.status(200).json({ isShutdown: false, bypass: true });
@@ -79,7 +79,7 @@ export default async function handler(req, res) {
         let globalCount = await getGlobalCounter();
 
         // ==========================================
-        // 🛰️ แผงควบคุมระบบ (ADMIN COMMAND CENTER)
+        // 🛰️ แผงควบคุมสิทธิ์ระบบแอดมินหลังบ้าน (ADMIN ZONE)
         // ==========================================
         if (action === 'admin_get_keys') {
             return res.status(200).json({ success: true, keys: allowedKeys, globalCounter: globalCount, isSystemShutdown: isSystemShutdownActive });
@@ -90,32 +90,32 @@ export default async function handler(req, res) {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(shutdownStatus === 'true')
             });
-            return res.status(200).json({ success: true, message: `🚨 ปรับสถานะปิดเซิร์ฟเวอร์เป็น [ ${shutdownStatus} ] แล้ว!` });
+            return res.status(200).json({ success: true, message: `🚨 เปลี่ยนแปลงสถานะเกตเวย์ระบบเป็น [ ปิดระบบ=${shutdownStatus} ] เสร็จสิ้น` });
         }
         if (action === 'admin_add_key') {
-            if (!targetKey) return res.status(400).json({ error: 'ระบุคีย์ด้วยครับบอส' });
+            if (!targetKey) return res.status(400).json({ error: 'โปรดระบุคีย์เป้าหมาย' });
             allowedKeys[targetKey] = { usedBy: "none", isSpeedAllowed: false, isBlasting: false, currentAttackTarget: "-", lastMessageSent: "-", lastActiveTime: "-", forceStopRequested: false };
             await updateFirebaseKeys(allowedKeys);
-            return res.status(200).json({ success: true, message: `➕ งอกคีย์ใหม่ [ ${targetKey} ] เข้าระบบคลังสำเร็จ!` });
+            return res.status(200).json({ success: true, message: `➕ ลงทะเบียนคีย์ผู้ใช้ [ ${targetKey} ] เข้าสู่ฐานข้อมูลหลักสำเร็จ` });
         }
         if (action === 'admin_toggle_speed') {
             if (allowedKeys[targetKey]) {
                 const cur = allowedKeys[targetKey].isSpeedAllowed || false;
                 await updateSingleKeyField(targetKey, { isSpeedAllowed: !cur });
-                return res.status(200).json({ success: true, message: `⚡ คีย์ [ ${targetKey} ] โหมดโหดเปลี่ยนสถานะเป็น: ${!cur ? 'เปิดสิทธิ์' : 'ปิดสิทธิ์'}` });
+                return res.status(200).json({ success: true, message: `⚡ อัปเดตสิทธิ์โหมดความเร็วสูงคีย์ [ ${targetKey} ] เป็น: ${!cur ? 'เปิดใช้งาน' : 'ระงับสิทธิ์'}` });
             }
-            return res.status(404).json({ error: 'หาคีย์ดังกล่าวไม่เจอ' });
+            return res.status(404).json({ error: 'ไม่พบข้อมูลคีย์ในระบบฐานข้อมูล' });
         }
         if (action === 'admin_delete_key') {
             if (allowedKeys[targetKey]) { delete allowedKeys[targetKey]; await updateFirebaseKeys(allowedKeys); }
-            return res.status(200).json({ success: true, message: `❌ ลบคีย์ทิ้งถาวรจากฐานข้อมูลเรียบร้อย` });
+            return res.status(200).json({ success: true, message: `❌ ถอนรากฐานและลบคีย์ดังกล่าวออกจากระบบฐานข้อมูลแล้ว` });
         }
         if (action === 'admin_force_stop') {
             if (allowedKeys[targetKey]) {
-                await updateSingleKeyField(targetKey, { forceStopRequested: true, isBlasting: false, currentAttackTarget: "🛑 โดนระงับ" });
-                return res.status(200).json({ success: true, message: `🛑 สั่งสับคัตเอาต์หยุดรันคีย์ [ ${targetKey} ] สำเร็จ!` });
+                await updateSingleKeyField(targetKey, { forceStopRequested: true, isBlasting: false, currentAttackTarget: "🛑 สั่งระงับโดยผู้ดูแลระบบ" });
+                return res.status(200).json({ success: true, message: `🛑 สั่งสับคัตเอาต์ยุติทราฟฟิกของคีย์ [ ${targetKey} ] เรียบร้อย` });
             }
-            return res.status(404).json({ error: 'ไม่พบชื่อคีย์นี้' });
+            return res.status(404).json({ error: 'ไม่พบรายละเอียดคีย์นี้' });
         }
         if (action === 'client_finish') {
             if (allowedKeys[key]) { await updateSingleKeyField(key, { isBlasting: false, currentAttackTarget: "-" }); }
@@ -123,29 +123,29 @@ export default async function handler(req, res) {
         }
 
         // ==========================================
-        // 🔒 ตรวจสอบสิทธิ์คีย์และการสกัดกั้น
+        // 🔒 ด่านกรองความปลอดภัยและการจัดการสิทธิ์คีย์
         // ==========================================
         const isPermanentKey = (key === 'admin' || key === 'mhon' || key === 'Poom');
 
         if (isSystemShutdownActive && !isPermanentKey) {
-            return res.status(200).json({ isSystemOffline: true, error: 'ผู้ดูแลระบบสั่งปิดสถานีทำลายล้างชั่วคราว' });
+            return res.status(200).json({ isSystemOffline: true, error: 'ระบบอยู่ระหว่างมาตรการปิดปรับปรุงเกตเวย์ความปลอดภัย' });
         }
 
         let keyData = allowedKeys[key];
         if (!isPermanentKey) {
-            if (!keyData) return res.status(403).json({ error: 'ไม่พบคีย์ใบอนุญาตในระบบ' });
+            if (!keyData) return res.status(403).json({ error: 'คีย์ตรวจสอบสิทธิ์ใบอนุญาตไม่ถูกต้อง' });
             if (keyData.forceStopRequested === true || keyData.forceStopRequested === "true") {
-                return res.status(200).json({ forceStopped: true, error: 'คีย์โดนแอดมินสั่งระงับชั่วคราว' });
+                return res.status(200).json({ forceStopped: true, error: 'คีย์นี้ถูกระงับการทำงานโดยผู้ดูแลระบบชั่วคราว' });
             }
             if (requestedMode === 'cyber' && !keyData.isSpeedAllowed) {
-                return res.status(403).json({ error: 'คีย์นี้ยังไม่ได้รับอนุญาตให้ใช้โหมดโหด' });
+                return res.status(403).json({ error: 'คีย์นี้ไม่ได้รับอนุญาตให้เข้าถึงโหมดความเร็วสูงพิเศษ' });
             }
         }
 
         const cleanUsername = username.trim().replace('https://ngl.link/', '');
         const timeString = new Date().toLocaleTimeString('th-TH', { timeZone: 'Asia/Bangkok' });
 
-        // เก็บประวัติบันทึก Logs ยิงสดของแต่ละคีย์ลงฐานข้อมูล Firebase
+        // บันทึกความเคลื่อนไหวเพื่อทำ Live Monitor
         if (!isPermanentKey && (isFirstPacket || keyData.currentAttackTarget !== cleanUsername)) {
             await updateSingleKeyField(key, {
                 isBlasting: true,
@@ -157,7 +157,7 @@ export default async function handler(req, res) {
         }
 
         // ==========================================
-        // 🚀 ระบบยิงถล่มข้อความ NGL API 
+        // 🚀 ระบบเร่งความเร็วการส่งข้อมูลความเร็วสูง (MULTIPLEXED PIPELINE)
         // ==========================================
         const browserPool = [
             { ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/604.1', plat: '"iOS"', brand: '"Safari";v="18"' },
@@ -191,27 +191,30 @@ export default async function handler(req, res) {
                         signal: AbortSignal.timeout(3500)
                     });
 
-                    if (response.ok) {
-                        await increaseGlobalCounter();
-                        return true;
-                    }
+                    if (response.ok) return true;
                 } catch (e) {}
                 attempt++;
             }
             return false;
         };
 
+        // การประมวลผลกรณีเรียกผ่าน Cyber Mode (เร่งความเร็วด้วย Threads ขนานทั้งฝั่ง Back-End ทันที 15 รอบ)
         if (requestedMode === 'cyber') {
-            Promise.all([sendPacketWithRetry(), sendPacketWithRetry(), sendPacketWithRetry(), sendPacketWithRetry()]).catch(() => {});
-            return res.status(200).json({ success: true });
+            const burstArray = Array.from({ length: 15 }, () => sendPacketWithRetry());
+            Promise.all(burstArray).catch(() => {});
+            await increaseGlobalCounter(15);
+            return res.status(200).json({ success: true, mode: 'cyber_burst_active' });
         }
 
         const successNormal = await sendPacketWithRetry();
-        if (successNormal) return res.status(200).json({ success: true });
-        return res.status(429).json({ error: `ความถี่ท่อชนขีดจำกัดสแปม NGL` });
+        if (successNormal) {
+            await increaseGlobalCounter(1);
+            return res.status(200).json({ success: true });
+        }
+        return res.status(429).json({ error: 'อัตราส่งคำขอหนาแน่นเกินขีดจำกัดเครือข่าย NGL' });
 
     } catch (error) {
-        return res.status(500).json({ error: 'Firewall ขัดข้องภายใน' });
+        return res.status(500).json({ error: 'Internal Core Firewall Error' });
     }
-}
+                        }
 
