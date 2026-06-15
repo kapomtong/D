@@ -3,235 +3,363 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NGL Auto Messenger Pro</title>
+    <title>NGL Spammer v3007X ☠️</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Prompt:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Prompt', 'Inter', sans-serif; background-color: #0b0f19; }
-        .premium-gradient { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); }
-        .glow-effect { box-shadow: 0 0 25px rgba(99, 102, 241, 0.15); }
+        body { font-family: 'Prompt', sans-serif; background-color: #060112; }
+        .cyber-font { font-family: 'Orbitron', sans-serif; }
+        .bg-gradient-dark { background: radial-gradient(circle at top, #0f0426 0%, #030107 100%); }
+        .neon-border-glow { box-shadow: 0 0 25px rgba(236, 72, 153, 0.25); border-color: rgba(236, 72, 153, 0.4); }
+        .neon-text-glow { text-shadow: 0 0 12px rgba(244, 63, 94, 0.6); }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start p-4 md:p-8 text-slate-200">
+<body class="bg-gradient-dark min-h-screen flex flex-col items-center justify-start p-4 text-gray-200">
 
-    <div class="w-full max-w-md premium-gradient rounded-3xl border border-slate-800 p-6 shadow-2xl glow-effect mt-4">
+    <div id="maintenanceScreen" class="hidden fixed inset-0 bg-black z-50 flex flex-col items-center justify-center p-6 text-center">
+        <h1 class="cyber-font text-5xl font-black text-rose-500 tracking-widest neon-text-glow animate-pulse">🔒 UNDER MAINTENANCE</h1>
+        <p class="text-xl text-amber-400 font-bold mt-4">ระบบปิดปรับปรุงชั่วคราวอยู่นะแก!</p>
+        <p class="text-sm text-gray-500 mt-2">แอดมินใหญ่สั่งปิดท่อชั่วคราว กรุณารออัปเดตสักครู่...</p>
+    </div>
+
+    <div id="mainAppWidget" class="bg-zinc-950/80 backdrop-blur-3xl rounded-3xl p-6 w-full max-w-md border neon-border-glow mt-6 transition-all">
         <div class="text-center mb-6">
-            <h1 class="text-2xl font-extrabold text-indigo-400 tracking-tight uppercase">
-                NGL Auto Messenger
+            <h1 class="cyber-font text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-purple-500 to-cyan-400 tracking-wider uppercase">
+                NGL 3007X ULTRA
             </h1>
-            <p class="text-xs text-slate-400 mt-1">ระบบส่งข้อความอัตโนมัติความเสถียรสูง ปรับปรุงระบบตัวกรองความปลอดภัย</p>
+            <p class="text-[11px] text-zinc-400 tracking-wide mt-1 font-semibold">บอทยิง NGL ภาษาบ้านๆ ใช้งานง่าย ไม่ต้องง้อเครดิต 🚀</p>
         </div>
 
         <div class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">โหมดความเร็วการส่ง</label>
-                <div class="grid grid-cols-3 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs text-center font-medium">
-                    <button id="btn-slow" onclick="selectMode('slow')" class="py-2.5 rounded-lg bg-indigo-600 text-white cursor-pointer transition-all">🐢 ช้า (แนะนำ)</button>
-                    <button id="btn-fast" onclick="selectMode('fast')" class="py-2.5 rounded-lg text-slate-400 hover:text-slate-200 cursor-pointer transition-all">⚡ เร็ว</button>
-                    <button id="btn-ultra" onclick="selectMode('ultra')" class="py-2.5 rounded-lg text-slate-400 hover:text-slate-200 cursor-pointer transition-all">🔥 โคตรเร็ว</button>
-                </div>
-                <p id="mode-desc" class="text-[11px] text-emerald-400 mt-1.5 px-1">💡 โหมดช้า: เว้นระยะ 4 วินาที ปลอดภัยสูงสุด ข้อความเข้าใช้งานได้จริง 100%</p>
+                <label class="block text-xs font-bold text-rose-400 uppercase tracking-wider mb-1">🔑 ใส่คีย์ใช้งาน</label>
+                <input type="text" id="accessKey" placeholder="เอาคีย์จากแอดมินมาวางตรงนี้..." 
+                    class="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-yellow-400 font-mono text-sm focus:outline-none focus:border-rose-500">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">คีย์สิทธิ์การใช้งาน (License Key)</label>
-                <input type="text" id="licenseKey" placeholder="กรอกคีย์ใช้งานของคุณ..." 
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-indigo-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500 text-sm">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">ชื่อผู้รับ (NGL Username)</label>
-                <div class="relative">
-                    <span class="absolute left-4 top-2.5 text-slate-500 text-sm">ngl.link/</span>
-                    <input type="text" id="username" placeholder="username" 
-                        class="w-full pl-20 pr-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 text-sm">
-                </div>
+                <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">🎯 ไอดีเป้าหมาย (ชื่อ NGL)</label>
+                <input type="text" id="username" placeholder="พิมพ์ชื่อคนที่จะโดนถล่ม..." oninput="checkSecretMenu(this.value)"
+                    class="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-cyan-400 text-sm focus:outline-none focus:border-cyan-500">
             </div>
 
             <div>
                 <div class="flex justify-between items-center mb-1">
-                    <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">ข้อความที่ต้องการส่ง</label>
-                    <button onclick="getPresetMessage()" class="text-[11px] text-indigo-400 hover:underline cursor-pointer">[🎲 สุ่มข้อความระบบ]</button>
+                    <label class="text-xs font-bold text-purple-400 uppercase tracking-wider">💬 ข้อความที่จะส่งไปป่วน</label>
+                    <button onclick="randomMessage()" class="text-[10px] text-rose-400 hover:underline cursor-pointer">[🎲 สุ่มคำบ้านๆ]</button>
                 </div>
-                <textarea id="message" rows="2" placeholder="พิมพ์ข้อความที่นี่..." class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500 resize-none text-sm"></textarea>
+                <textarea id="message" rows="2" placeholder="อยากส่งคำว่าอะไรพิมพ์เลย..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-gray-200 text-sm focus:outline-none focus:border-purple-500 resize-none"></textarea>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">จำนวนข้อความทั้งหมด</label>
-                <input type="number" id="totalCount" value="20" min="1" max="1000" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-center text-slate-200 font-bold focus:outline-none focus:border-indigo-500 text-sm">
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">⚡ เลือกโหมดความเร็ว</label>
+                <div class="grid grid-cols-2 gap-2 bg-black/60 p-1.5 rounded-xl border border-zinc-900 text-xs">
+                    <button id="modeNormalBtn" onclick="switchSpeedMode('normal')" class="py-2.5 rounded-xl font-bold bg-gradient-to-r from-rose-600 to-orange-500 text-white cursor-pointer transition-all shadow-md">🐢 โหมดปกติ (ตามดีเลย์)</button>
+                    <button id="modeCyberBtn" onclick="switchSpeedMode('cyber')" class="py-2.5 rounded-xl font-bold text-zinc-500 hover:text-gray-300 cursor-pointer transition-all">🔥 โหมดโหด (เร็วหลุดโลก)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">📦 จะยิงกี่ข้อความ</label>
+                    <input type="number" id="count" value="50" min="1" class="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-rose-400 text-center font-bold focus:outline-none">
+                </div>
+                <div id="delayZone">
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">⏳ เว้นกี่วินาทีต่อดอก</label>
+                    <input type="number" id="delay" value="1.0" min="0.1" step="0.1" class="w-full px-4 py-2.5 rounded-xl border border-zinc-800 bg-black/60 text-cyan-400 text-center font-bold focus:outline-none">
+                </div>
             </div>
 
             <div class="pt-2">
-                <button id="startActionBtn" onclick="executeProcess()" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold py-3 rounded-xl shadow-lg hover:from-indigo-400 hover:to-purple-500 active:scale-[0.99] transition-all cursor-pointer tracking-wide text-sm">เริ่มระบบส่งข้อความ</button>
-                <button id="stopActionBtn" onclick="terminateProcess()" class="hidden w-full bg-slate-900 text-rose-500 border border-rose-500/30 font-semibold py-3 rounded-xl shadow-lg hover:bg-slate-800 active:scale-[0.99] transition-all cursor-pointer tracking-wide text-sm">หยุดระบบชั่วคราว</button>
+                <button id="startBtn" onclick="startSending()" class="w-full bg-gradient-to-r from-rose-600 via-purple-600 to-cyan-500 text-white font-bold py-3.5 rounded-xl shadow-lg hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer tracking-wider text-sm">🚀 กดเริ่มยิงถล่มเลย!</button>
+                <button id="stopBtn" onclick="stopSending()" class="hidden w-full bg-zinc-900 text-rose-500 border border-rose-500/40 font-bold py-3.5 rounded-xl shadow-lg hover:bg-zinc-800 active:scale-[0.99] transition-all cursor-pointer tracking-wider text-sm">🛑 สั่งหยุดรันทันที</button>
             </div>
         </div>
 
-        <div id="logSection" class="hidden mt-5 pt-4 border-t border-slate-800/60 space-y-3">
-            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-900 text-xs">
-                <span class="text-slate-400 font-medium">ความคืบหน้าการทำงาน:</span>
-                <span id="progressIndicator" class="font-bold text-indigo-400">0 / 0</span>
+        <div id="statusSection" class="hidden mt-5 pt-4 border-t border-zinc-900 space-y-3">
+            <div class="flex justify-between items-center bg-black/60 p-3 rounded-xl border border-zinc-900 text-xs">
+                <span class="text-zinc-400">ส่งสำเร็จแล้ว:</span>
+                <span id="progressText" class="font-bold text-cyan-400 cyber-font">0 / 0 ข้อความ</span>
             </div>
-            <div id="logTerminal" class="bg-slate-950 rounded-xl p-3 text-[11px] max-h-36 overflow-y-auto text-slate-500 space-y-1 border border-slate-900 font-mono"></div>
+            <div id="logBox" class="bg-black/90 rounded-xl p-3 text-[10px] max-h-28 overflow-y-auto text-zinc-500 space-y-1 border border-zinc-900 font-mono"></div>
+        </div>
+    </div>
+
+    <div id="developerPanel" class="hidden mt-6 bg-zinc-950 border border-purple-500/40 rounded-3xl p-6 w-full max-w-3xl shadow-2xl text-xs mb-10">
+        <div class="flex justify-between items-center border-b border-zinc-900 pb-3 mb-4">
+            <h2 class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-500 font-black text-sm uppercase tracking-wider cyber-font">🛰️ 3007X FIREBASE ADMIN CONTROL PANEL</h2>
+            <span class="bg-rose-500/10 text-rose-400 px-2 py-0.5 border border-rose-500/20 rounded font-mono text-[9px]">แอดมินสูงสุด</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="bg-black p-3 rounded-xl border border-zinc-900">
+                <p class="text-zinc-500 text-[10px] font-bold uppercase">ยอดรวมเซิร์ฟยิงสะสม</p>
+                <p id="statTotalBlasts" class="text-lg font-bold text-cyan-400 cyber-font mt-1">0 นัด</p>
+            </div>
+            <div class="bg-black p-3 rounded-xl border border-zinc-900">
+                <p class="text-zinc-500 text-[10px] font-bold uppercase">เครื่องที่เปิดรันตอนนี้</p>
+                <p id="statActiveKeys" class="text-lg font-bold text-emerald-400 cyber-font mt-1">0 เครื่อง</p>
+            </div>
+            <div class="bg-black p-3 rounded-xl border border-zinc-900">
+                <p class="text-zinc-500 text-[10px] font-bold uppercase">สถานะเว็บไซต์หลัก</p>
+                <p id="statSystemStatus" class="text-lg font-bold text-green-500 mt-1">🟢 เปิดทำงานปกติ</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-black p-4 rounded-2xl border border-zinc-900 space-y-3">
+                <span class="text-purple-400 font-bold block">// สั่งระบบสร้างคีย์ใหม่</span>
+                <div class="flex gap-2">
+                    <input type="text" id="targetKeyInput" placeholder="ตั้งชื่อคีย์ที่นี่..." class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-yellow-400 text-xs focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="manageSystem('admin_add_key')" class="bg-emerald-950 border border-emerald-800 text-emerald-400 py-2 rounded-xl hover:bg-emerald-900 font-bold cursor-pointer">➕ สั่งสร้างคีย์</button>
+                    <button onclick="manageSystem('admin_delete_key')" class="bg-red-950 border border-red-900 text-red-400 py-2 rounded-xl hover:bg-red-900 cursor-pointer">❌ ลบคีย์ทิ้งถาวร</button>
+                </div>
+            </div>
+
+            <div class="bg-black p-4 rounded-2xl border border-zinc-900 flex flex-col justify-between">
+                <div>
+                    <span class="text-rose-500 font-bold block">// ปุ่มแดงสั่งเปิด/ปิดหน้าเว็บหนี</span>
+                    <p class="text-zinc-500 text-[11px] mt-1">หากปิดระบบ สิทธิ์ของคีย์ทั่วไปจะเข้าใช้งานไม่ได้ ยกเว้นเครื่องที่ใช้คีย์ชื่อ Poom เท่านั้น</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-3">
+                    <button onclick="manageSystem('admin_global_shutdown', 'true')" class="bg-rose-600 text-white py-2.5 rounded-xl font-bold hover:bg-rose-700 cursor-pointer">🚨 สั่งปิดเว็บหนี</button>
+                    <button onclick="manageSystem('admin_global_shutdown', 'false')" class="bg-zinc-800 text-emerald-400 py-2.5 rounded-xl font-bold hover:bg-zinc-700 cursor-pointer">🔓 เปิดเว็บปกติ</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-black rounded-2xl p-4 border border-zinc-900 space-y-3">
+            <span class="text-cyan-400 font-bold block animate-pulse">💻 รายชื่อสิทธิ์ผู้ใช้และสถิติประวัติการรันยิง</span>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-900 text-zinc-500 font-mono text-[10px]">
+                            <th class="py-2 px-1">ชื่อคีย์</th>
+                            <th class="py-2 px-1">เป้าหมายล่าสุด</th>
+                            <th class="py-2 px-1">ข้อความล่าสุด</th>
+                            <th class="py-2 px-1">เวลาอัปเดต</th>
+                            <th class="py-2 px-1">สิทธิ์โหมดโหด</th>
+                            <th class="py-2 px-1">สถานะปัจจุบัน</th>
+                            <th class="py-2 px-1 text-center">สวิตช์ควบคุม</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboardLiveBody" class="divide-y divide-zinc-900 text-gray-300 font-mono text-[11px]"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
     <script>
-        let taskActive = false;
-        let interruptionFlag = false;
-        let selectedSpeed = 'slow';
+        let isRunning = false;
+        let shouldStop = false;
+        let speedMode = 'normal';
+        let dashboardTimer = null;
 
-        const samplePhrases = [
-            "สวัสดีครับ ยินดีที่ได้รู้จักนะ", "วันนี้เหนื่อยไหม สู้ๆ นะครับ", 
-            "ขอถามอะไรหน่อยได้ไหมเอ่ย?", "คิดว่าเรื่องนี้จริงหรือเปล่า?",
-            "ขอให้เป็นวันที่ดีและมีความสุขนะ"
+        const dynamicSlangMessages = [
+            "ฮั่นแน่ แอบมองเราอยู่ใช่ป่ะ รู้นะ 👁️‍ชม", "ความลับที่แกซ่อนไว้... เรารู้นะหึๆ 🤫",
+            "คิดว่าหลบพ้นหรอ ยินดีต้อนรับสู่ความจริง 💀", "อย่าเพิ่งนอน สิมาคุยกันก่อนนนน 😉", "ตื่นมาตอบก่อนนนนนน!!"
         ];
 
-        function selectMode(mode) {
-            selectedSpeed = mode;
-            const btnSlow = document.getElementById('btn-slow');
-            const btnFast = document.getElementById('btn-fast');
-            const btnUltra = document.getElementById('btn-ultra');
-            const desc = document.getElementById('mode-desc');
+        window.onload = function() {
+            const savedUser = localStorage.getItem('ngl_saved_username'); if (savedUser) document.getElementById('username').value = savedUser;
+            const savedKey = localStorage.getItem('ngl_saved_key'); if (savedKey) document.getElementById('accessKey').value = savedKey;
+            checkMaintenanceStatus();
+            setInterval(checkMaintenanceStatus, 6000);
+            if(savedUser === 'mnn' || savedKey === 'admin') checkSecretMenu('mnn');
+        };
 
-            const inactiveStyle = "py-2.5 rounded-lg text-slate-400 hover:text-slate-200 cursor-pointer transition-all";
-            btnSlow.className = inactiveStyle; btnFast.className = inactiveStyle; btnUltra.className = inactiveStyle;
+        async function checkMaintenanceStatus() {
+            const key = document.getElementById('accessKey').value.trim();
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'check_maintenance', key: key })
+                });
+                const result = await response.json();
+                if (result.isShutdown === true && result.bypass !== true) {
+                    document.getElementById('maintenanceScreen').classList.remove('hidden');
+                    document.getElementById('mainAppWidget').classList.add('hidden');
+                } else {
+                    document.getElementById('maintenanceScreen').classList.add('hidden');
+                    document.getElementById('mainAppWidget').classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
 
-            if (mode === 'slow') {
-                btnSlow.className = "py-2.5 rounded-lg bg-indigo-600 text-white cursor-pointer transition-all font-semibold";
-                desc.innerText = "💡 โหมดช้า: เว้นระยะ 4 วินาที ปลอดภัยสูงสุด ข้อความเข้าใช้งานได้จริง 100%";
-                desc.className = "text-[11px] text-emerald-400 mt-1.5 px-1";
-            } else if (mode === 'fast') {
-                btnFast.className = "py-2.5 rounded-lg bg-amber-600 text-white cursor-pointer transition-all font-semibold";
-                desc.innerText = "⚠️ โหมดเร็ว: เว้นระยะ 1.5 วินาที ความเร็วปานกลาง มีโอกาสโดนระบบตรวจจับเล็กน้อย";
-                desc.className = "text-[11px] text-amber-400 mt-1.5 px-1";
-            } else if (mode === 'ultra') {
-                btnUltra.className = "py-2.5 rounded-lg bg-rose-600 text-white cursor-pointer transition-all font-semibold";
-                desc.innerText = "🚨 โหมดโคตรเร็ว: ส่งข้อมูลแบบไร้ดีเลย์ เหมาะสำหรับทดสอบระบบ (ความเสี่ยงต่อการติดบล็อกสูง)";
-                desc.className = "text-[11px] text-rose-400 mt-1.5 px-1";
+        function switchSpeedMode(mode) {
+            speedMode = mode;
+            const normalBtn = document.getElementById('modeNormalBtn');
+            const cyberBtn = document.getElementById('modeCyberBtn');
+            const delayZone = document.getElementById('delayZone');
+
+            if (mode === 'cyber') {
+                cyberBtn.className = "py-2.5 rounded-xl text-center font-black bg-gradient-to-r from-amber-500 to-rose-600 text-white cursor-pointer shadow-lg animate-pulse";
+                normalBtn.className = "py-2.5 rounded-xl text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
+                delayZone.style.opacity = "0.2";
+            } else {
+                normalBtn.className = "py-2.5 rounded-xl text-center font-black bg-gradient-to-r from-rose-600 to-orange-500 text-white cursor-pointer shadow-lg";
+                cyberBtn.className = "py-2.5 rounded-xl text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
+                delayZone.style.opacity = "1";
             }
         }
 
-        function getPresetMessage() {
-            document.getElementById('message').value = samplePhrases[Math.floor(Math.random() * samplePhrases.length)];
+        function randomMessage() {
+            document.getElementById('message').value = dynamicSlangMessages[Math.floor(Math.random() * dynamicSlangMessages.length)];
         }
 
-        function generateUniqueDeviceKey() {
-            let key = localStorage.getItem('ngl_client_guid');
-            if (!key) {
-                key = 'DEV-' + Math.random().toString(36).substring(2, 15).toUpperCase();
-                localStorage.setItem('ngl_client_guid', key);
+        function checkSecretMenu(val) {
+            const panel = document.getElementById('developerPanel');
+            if (val.trim() === 'mnn') {
+                panel.classList.remove('hidden');
+                loadDatabaseData();
+                if(!dashboardTimer) dashboardTimer = setInterval(loadDatabaseData, 3000);
+            } else if(val.trim() === '') {
+                panel.classList.add('hidden');
+                clearInterval(dashboardTimer); dashboardTimer = null;
             }
-            return key;
         }
 
-        async function executeProcess() {
-            const license = document.getElementById('licenseKey').value.trim();
-            const userTarget = document.getElementById('username').value.trim();
-            const textContent = document.getElementById('message').value.trim();
-            const totalCount = parseInt(document.getElementById('totalCount').value);
+        async function manageSystem(actionType, param1 = null) {
+            const targetKey = (actionType === 'admin_global_shutdown') ? null : (param1 || document.getElementById('targetKeyInput').value.trim());
+            const shutdownStatus = (actionType === 'admin_global_shutdown') ? param1 : null;
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: actionType, targetKey: targetKey, shutdownStatus: shutdownStatus })
+                });
+                const result = await response.json();
+                alert(result.message || result.error);
+                loadDatabaseData();
+            } catch (err) { alert('ส่งสัญญาณไปฐานข้อมูลหลังบ้านไม่สำเร็จ'); }
+        }
 
-            if (!license || !userTarget || !textContent || isNaN(totalCount)) {
-                alert('โปรดระบุข้อมูลที่จำเป็นให้ครบถ้วนก่อนเริ่มต้นระบบ');
-                return;
-            }
+        async function loadDatabaseData() {
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'admin_get_keys' })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    let html = '';
+                    let activeCount = 0;
+                    Object.entries(result.keys || {}).forEach(([k, val]) => {
+                        const target = val.currentAttackTarget || '-';
+                        const msg = val.lastMessageSent ? (val.lastMessageSent.length > 10 ? val.lastMessageSent.substring(0,10)+'..' : val.lastMessageSent) : '-';
+                        const time = val.lastActiveTime || '-';
+                        const speedAllowed = val.isSpeedAllowed ? '🟢 อนุญาตแล้ว' : '❌ ยังไม่เปิด';
+                        
+                        let badge = '<span class="text-zinc-600">💤 นอนเล่น</span>';
+                        if(val.isBlasting) { badge = '<span class="text-emerald-400 font-bold animate-pulse">🔥 กำลังรัว</span>'; activeCount++; }
+                        else if(val.forceStopRequested) { badge = '<span class="text-rose-500 font-bold">[🛑 โดนระงับ]</span>'; }
 
-            taskActive = true; interruptionFlag = false;
-            document.getElementById('startActionBtn').classList.add('hidden');
-            document.getElementById('stopActionBtn').classList.remove('hidden');
-            document.getElementById('logSection').classList.remove('hidden');
-            document.getElementById('logTerminal').innerHTML = '';
+                        html += `<tr class="hover:bg-zinc-900/50">
+                            <td class="py-2 px-1 text-yellow-400 font-bold">${k}</td>
+                            <td class="py-2 px-1 text-cyan-400">@${target}</td>
+                            <td class="py-2 px-1 text-zinc-400">${msg}</td>
+                            <td class="py-2 px-1 text-zinc-500">${time}</td>
+                            <td class="py-2 px-1">${speedAllowed}</td>
+                            <td class="py-2 px-1">${badge}</td>
+                            <td class="py-2 px-1 text-center space-x-1">
+                                <button onclick="manageSystem('admin_toggle_speed', '${k}')" class="bg-amber-950 border border-amber-900 text-amber-400 text-[9px] px-1.5 py-0.5 rounded">โหมดโหด</button>
+                                <button onclick="manageSystem('admin_force_stop', '${k}')" class="bg-red-950 border border-red-900 text-red-400 text-[9px] px-1.5 py-0.5 rounded">สั่งหยุด</button>
+                            </td>
+                        </tr>`;
+                    });
+                    document.getElementById('dashboardLiveBody').innerHTML = html || '<tr><td colspan="7" class="text-center py-4 text-zinc-700">ไม่มีคีย์</td></tr>';
+                    document.getElementById('statActiveKeys').innerText = `${activeCount} เครื่อง`;
+                    document.getElementById('statTotalBlasts').innerText = `${result.globalCounter || 0} นัด`;
+                    document.getElementById('statSystemStatus').innerHTML = result.isSystemShutdown ? '<span class="text-red-500 font-bold">🛑 ปิดเว็บอยู่</span>' : '<span class="text-green-500">🟢 เปิดทำงานปกติ</span>';
+                }
+            } catch (err) {}
+        }
 
-            let successCounter = 0;
-            let currentPointer = 0;
-            const hardwareId = generateUniqueDeviceKey();
+        async function startSending() {
+            const key = document.getElementById('accessKey').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const count = parseInt(document.getElementById('count').value);
+            const delayVal = parseFloat(document.getElementById('delay').value) * 1000;
 
-            // กำหนดขีดความสามารถการเปิดท่อส่งข้อมูลขนาน (Concurrency) และ Delay ประจำโหมด
-            let concurrencyLimit = 1;
-            let cooldownDuration = 4000;
+            if (!key || !username || !message) { alert('กรอกข้อมูลให้ครบก่อนดิแก!'); return; }
 
-            if (selectedSpeed === 'fast') {
-                concurrencyLimit = 2;
-                cooldownDuration = 1500;
-            } else if (selectedSpeed === 'ultra') {
-                concurrencyLimit = 6;
-                cooldownDuration = 50;
-            }
+            localStorage.setItem('ngl_saved_username', username);
+            localStorage.setItem('ngl_saved_key', key);
 
-            async function packetWorker() {
-                while (currentPointer < totalCount && !interruptionFlag) {
-                    const id = currentPointer++;
-                    if (id >= totalCount) break;
+            isRunning = true; shouldStop = false;
+            document.getElementById('startBtn').classList.add('hidden');
+            document.getElementById('stopBtn').classList.remove('hidden');
+            document.getElementById('statusSection').classList.remove('hidden');
+            document.getElementById('logBox').innerHTML = '';
 
-                    document.getElementById('progressIndicator').innerText = `${id + 1} / ${totalCount}`;
+            let successCount = 0; let currentIndex = 0;
+       const myMachineId = 'MCH_' + Math.random().toString(36).substring(2, 10).toUpperCase();
+            const CONCURRENCY = speedMode === 'cyber' ? 12 : 1;
+
+            async function sendWorker() {
+                while (currentIndex < count && !shouldStop) {
+                    const taskIndex = currentIndex++;
+                    if(taskIndex >= count) break;
+                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count} ข้อความ`;
 
                     try {
-                        const connection = await fetch('/api/submit', {
+                        const response = await fetch('/api/submit', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                licenseKey: license,
-                                username: userTarget,
-                                question: textContent,
-                                deviceId: hardwareId
+                            body: JSON.stringify({ 
+                                key: key, username: username, question: message, deviceId: myMachineId,
+                                requestedMode: speedMode, isFirstPacket: (taskIndex === 0)
                             })
                         });
+                        const result = await response.json();
 
-                        const parsedResponse = await connection.json();
+                        if (result.isSystemOffline) { addLog(`🚨 ปิดระบบ: แอดมินใหญ่สั่งปิดระงับเซิร์ฟเวอร์ชั่วคราวแล้วจ้า!`); shouldStop = true; break; }
+                        if (result.forceStopped) { addLog(`🚨 สัญญาณขาด: คีย์นี้โดนแอดมินสับคัตเอาต์ระงับชั่วคราว!`); shouldStop = true; break; }
 
-                        if (connection.status === 401 || connection.status === 403) {
-                            writeLog(`[สิทธิ์ล้มเหลว] คีย์การใช้งานไม่ถูกต้อง หรือเครดิตหมดอายุ`, 'danger');
-                            interruptionFlag = true; break;
-                        }
-
-                        if (connection.ok && parsedResponse.success) {
-                            successCounter++;
-                            writeLog(`[สำเร็จ] ส่งข้อความชุดที่ [${successCounter}] เรียบร้อยแล้ว`, 'success');
+                        if (response.ok && result.success) {
+                            successCount++;
+                            addLog(`🚀 ยิงแตก! ส่งข้อความเข้าเป้าไปแล้ว [${successCount} นัด]`);
                         } else {
-                            writeLog(`[ปฏิเสธ] เซิร์ฟเวอร์หลักปฏิเสธข้อความ: ${parsedResponse.error || 'จำกัดความเร็ว'}`, 'warn');
+                            addLog(`❌ วืด: ${result.error || 'NGL ปัดคำขอทิ้ง'}`);
+                            if(response.status === 403) { shouldStop = true; break; }
                         }
-                    } catch (netErr) {
-                        writeLog(`[ล้มเหลว] ปัญหาเครือข่ายเน็ตเวิร์กหนาแน่นขัดข้อง`, 'danger');
-                    }
+                    } catch (error) { addLog(`⚠️ ท่อเครือข่ายขัดข้อง กำลังวนข้ามบล็อกใหม่อัตโนมัติ...`); }
 
-                    if (cooldownDuration > 0 && !interruptionFlag) {
-                        await new Promise(resolve => setTimeout(resolve, cooldownDuration));
+                    if (CONCURRENCY === 1 && delayVal > 0 && !shouldStop) {
+                        await new Promise(r => setTimeout(r, delayVal));
                     }
                 }
             }
 
-            const threads = [];
-            for (let i = 0; i < concurrencyLimit; i++) {
-                if (currentPointer < totalCount) threads.push(packetWorker());
-            }
-            await Promise.all(threads);
+            const workers = [];
+            for (let i = 0; i < CONCURRENCY; i++) { if (currentIndex < count) workers.push(sendWorker()); }
+            await Promise.all(workers);
 
-            concludeUI();
+            await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'client_finish', key: key })
+            }).catch(() => {});
+
+            isRunning = false;
+            document.getElementById('startBtn').classList.remove('hidden');
+            document.getElementById('stopBtn').classList.add('hidden');
+            addLog(`--- 🏁 จบกระบวนการส่งข้อความทั้งหมดเรียบร้อย ---`);
         }
 
-        function terminateProcess() { interruptionFlag = true; }
-
-        function concludeUI() {
-            taskActive = false;
-            document.getElementById('startActionBtn').classList.remove('hidden');
-            document.getElementById('stopActionBtn').classList.add('hidden');
-            writeLog(`--- สิ้นสุดการประมวลผลกระบวนการทำงานเรียบร้อย ---`, 'info');
-        }
-
-        function writeLog(text, grade) {
-            const box = document.getElementById('logTerminal');
-            let textStyle = "text-slate-400";
-            if (grade === 'success') textStyle = "text-emerald-400 font-semibold";
-            if (grade === 'warn') textStyle = "text-amber-400";
-            if (grade === 'danger') textStyle = "text-rose-400";
-            if (grade === 'info') textStyle = "text-indigo-400 font-medium";
-
-            box.innerHTML += `<div class="${textStyle}">[${new Date().toLocaleTimeString()}] ${text}</div>`;
-            box.scrollTop = box.scrollHeight;
+        function stopSending() { shouldStop = true; }
+        function addLog(text) {
+            const logBox = document.getElementById('logBox');
+            logBox.innerHTML += `<div class="text-zinc-400">[${new Date().toLocaleTimeString()}] ${text}</div>`;
+            logBox.scrollTop = logBox.scrollHeight;
         }
     </script>
 </body>
 </html>
-
