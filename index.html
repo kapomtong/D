@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NGL v3007X ☠️</title>
+    <title>NGL Spammer v3007X HYPER ☠️</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,35 +19,37 @@
 </head>
 <body class="dark-bg min-h-screen flex flex-col items-center justify-start p-4 text-gray-200">
 
+    <!-- หน้าต่างปิดปรับปรุงชั่วคราว -->
     <div id="maintenanceScreen" class="hidden fixed inset-0 dark-bg z-50 flex flex-col items-center justify-center p-6 text-center">
         <h1 class="cyber-font text-5xl font-black text-red-500 tracking-widest neon-text animate-pulse">🔒 UNDER MAINTENANCE</h1>
-        <p class="text-xl text-yellow-400 font-bold mt-4">ตอนนี้แอดมินสั่งปิดระบบชั่วคราวนะแกร!</p>
-        <p class="text-sm text-gray-500 mt-2">กำลังเคลียร์ท่อส่งข้อมูล หรือไม่ก็โควตาเซิร์ฟเวอร์เต็มอยู่ รอก่อนแป๊บนึงนะ</p>
+        <p class="text-xl text-yellow-400 font-bold mt-4">ตอนนี้แอดมินภูมิสั่งปิดระบบชั่วคราวนะแกร!</p>
         <div class="mt-8 border border-zinc-800 bg-zinc-950/50 px-6 py-2 rounded-full font-mono text-xs tracking-wider text-zinc-600">
-            POWERED BY SYSTEM <span class="text-red-500 font-bold">3007X</span>
+            POWERED BY ADMIN <span class="text-red-500 font-bold">POOM</span>
         </div>
     </div>
 
+    <!-- แผงผู้ใช้งานหลัก -->
     <div id="mainAppWidget" class="bg-black/70 backdrop-blur-2xl rounded-3xl border border-red-500/30 p-6 w-full max-w-md transition-all neon-glow mt-6">
         <div class="text-center mb-6">
             <h1 class="cyber-font text-3xl font-black text-red-500 tracking-wider neon-text uppercase animate-pulse">
                  NGL 3007X ULTRA
             </h1>
-            <p class="text-[11px] text-zinc-400 tracking-wide mt-1 font-semibold">บอทยิง NGL ความเร็วแสง สุ่มไอพีเน็ตมือถือไทยกวน ๆ 🚀</p>
+            <p class="text-[11px] text-zinc-400 tracking-wide mt-1 font-semibold">ระบบเวอร์ชันมหาประลัย คุมระบบโดยแอดมินภูมิ 🚀</p>
         </div>
 
         <div class="space-y-4">
             <div>
-                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 font-mono">> เลือกความแรงในการยิง</label>
-                <div class="grid grid-cols-2 gap-2 bg-zinc-950 p-1.5 rounded-xl border border-zinc-900 text-xs">
-                    <button id="modeNormalBtn" onclick="switchSpeedMode('normal')" class="py-2 rounded-lg text-center font-bold bg-red-600 text-white cursor-pointer transition-all">🐢 โหมดปกติ (เรื่อยๆ ชิลๆ)</button>
-                    <button id="modeCyberBtn" onclick="switchSpeedMode('cyber')" class="py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer transition-all">⚡ โหมดโหด (เร็วหลุดโลก)</button>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 font-mono">> เลือกโหมดความแรง</label>
+                <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1.5 rounded-xl border border-zinc-900 text-[10px]">
+                    <button id="modeNormalBtn" onclick="switchSpeedMode('normal')" class="py-2 rounded-lg text-center font-bold bg-red-600 text-white cursor-pointer transition-all">🐢 ปกติ</button>
+                    <button id="modeCyberBtn" onclick="switchSpeedMode('cyber')" class="py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer transition-all">⚡ โหมดโหด</button>
+                    <button id="modeHyperBtn" onclick="switchSpeedMode('hyper')" class="py-2 rounded-lg text-center font-bold text-zinc-600 hover:text-red-400 cursor-pointer transition-all">☠️ มหาประลัย</button>
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1 font-mono">> ใส่คีย์ใช้งาน</label>
-                <input type="text" id="accessKey" placeholder="เอาคีย์จากแอดมินมาวางตรงนี้..." 
+                <input type="text" id="accessKey" placeholder="ใส่คีย์ Poom หรือคีย์ทั่วไป..." 
                     class="w-full px-4 py-3 rounded-xl border border-gray-800 bg-zinc-950/80 text-yellow-400 placeholder-zinc-700 focus:outline-none focus:border-red-500 text-sm">
             </div>
 
@@ -59,8 +61,8 @@
 
             <div>
                 <div class="flex justify-between items-center mb-1">
-                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider font-mono">> ข้อความที่จะส่งไปป่วน</label>
-                    <button onclick="randomMessage()" class="text-[11px] bg-red-950/50 text-red-400 border border-red-900/50 px-2 py-0.5 rounded hover:bg-red-900/40 transition-colors cursor-pointer">[🎲 สุ่มคำบ้านๆ]</button>
+                    <label class="text-xs font-bold text-gray-400 uppercase tracking-wider font-mono">> ข้อความป่วน</label>
+                    <button onclick="randomMessage()" class="text-[11px] bg-red-950/50 text-red-400 border border-red-900/50 px-2 py-0.5 rounded hover:bg-red-900/40 transition-colors cursor-pointer">[🎲 สุ่มคำ]</button>
                 </div>
                 <textarea id="message" rows="2" placeholder="อยากส่งคำว่าอะไรพิมพ์เลย..." class="w-full px-4 py-3 rounded-xl border border-gray-800 bg-zinc-950/80 text-gray-300 placeholder-zinc-700 focus:outline-none focus:border-red-500 resize-none text-sm"></textarea>
             </div>
@@ -71,7 +73,7 @@
                     <input type="number" id="count" value="50" min="1" class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-zinc-950/80 text-red-400 text-center focus:outline-none focus:border-red-500 font-bold">
                 </div>
                 <div id="delayInputZone">
-                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">> เว้นกี่วินาทีต่อดอก</label>
+                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">> เว้นกี่วินาที</label>
                     <input type="number" id="delay" value="1.0" min="0.1" step="0.1" class="w-full px-4 py-2.5 rounded-xl border border-gray-800 bg-zinc-950/80 text-red-400 text-center focus:outline-none focus:border-red-500 font-bold">
                 </div>
             </div>
@@ -84,19 +86,19 @@
 
         <div id="statusSection" class="hidden mt-5 pt-4 border-t border-zinc-900 space-y-3">
             <div class="flex justify-between items-center bg-zinc-950 p-3 rounded-xl border border-zinc-900">
-                <span class="text-xs text-gray-400 uppercase tracking-wider">ส่งสำเร็จแล้ว:</span>
+                <span class="text-xs text-gray-400 uppercase tracking-wider">สถานะการส่งออก:</span>
                 <span id="progressText" class="text-xs font-bold text-red-500">0 / 0 ข้อความ</span>
             </div>
-            <div id="runningAnimation" class="hidden text-center text-[11px] text-red-400/80 py-0.5 animate-pulse">⚡ บอทกำลังรัวท่อส่งระเบิดกล่องคำถามอยู่ ห้ามปิดจอนะครับ...</div>
+            <div id="runningAnimation" class="hidden text-center text-[11px] text-red-400/80 py-0.5 animate-pulse">⚡ บอทกำลังระเบิดท่อส่งความเร็วสูง ห้ามปิดหน้าเว็บ...</div>
             <div id="logBox" class="bg-black rounded-xl p-3 text-[10px] max-h-24 overflow-y-auto text-zinc-500 space-y-1 border border-zinc-900"></div>
         </div>
     </div>
 
+    <!-- 🛰️ แผงควบคุมแอดมินสูงสุด (แอดมินภูมิคุมคนเดียว) -->
     <div id="developerPanel" class="hidden mt-6 bg-zinc-950 border border-yellow-500/40 rounded-3xl p-6 w-full max-w-2xl shadow-2xl text-xs admin-glow mb-10">
-        
         <div class="flex justify-between items-center border-b border-zinc-900 pb-3 mb-4">
-            <h2 class="text-yellow-500 font-black text-base uppercase tracking-wider cyber-font">🛰️ แผงมอนิเตอร์ระดับสูงสุด (เครดิตแบรนด์: 3007X)</h2>
-            <span class="bg-red-500/10 text-red-400 px-2 py-0.5 border border-red-500/20 rounded font-mono text-[10px]">สิทธิ์แอดมินสูงสุด</span>
+            <h2 class="text-yellow-500 font-black text-base uppercase tracking-wider cyber-font">🛰️ แผงควบคุมใหญ่สูงสุด (แอดมินภูมิ)</h2>
+            <span class="bg-red-500/10 text-red-400 px-2 py-0.5 border border-red-500/20 rounded font-mono text-[10px]">คีย์สูงสุด: Poom</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
@@ -105,77 +107,60 @@
                 <p id="statTotalBlasts" class="text-xl font-bold text-cyan-400 cyber-font mt-1">0 นัด</p>
             </div>
             <div class="bg-black/40 p-3 rounded-xl border border-zinc-900">
-                <p class="text-zinc-500 text-[10px] font-bold uppercase">คีย์ที่เปิดรันอยู่ตอนนี้</p>
+                <p class="text-zinc-500 text-[10px] font-bold uppercase">คีย์ที่รันอยู่ตอนนี้</p>
                 <p id="statActiveKeys" class="text-xl font-bold text-emerald-400 cyber-font mt-1">0 เครื่อง</p>
             </div>
             <div class="bg-black/40 p-3 rounded-xl border border-zinc-900">
-                <p class="text-zinc-500 text-[10px] font-bold uppercase">สถานะระบายทราฟฟิกเว็บ</p>
+                <p class="text-zinc-500 text-[10px] font-bold uppercase">สถานะเว็บหลัก</p>
                 <p id="statSystemStatus" class="text-xl font-bold text-green-500 mt-1">🟢 ปกติดี</p>
-            </div>
-        </div>
-
-        <div class="bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800/80 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-                <span class="text-yellow-400 font-bold block">💡 แนะนำโควตายิง ณ เวลานี้ (ประเมินท่อ IP Proxy & Vercel)</span>
-                <p class="text-zinc-400 text-[11px] mt-0.5">ระบบจะคำนวณโหลดการยิงของเพื่อนๆ บนเว็บให้ทุก 1 นาทีโดยอัตโนมัติ</p>
-            </div>
-            <div class="text-right">
-                <span class="text-[10px] text-zinc-500 font-mono block">เพดานที่ปลอดภัยตอนนี้:</span>
-                <span id="proxySafeLimitText" class="text-base font-black text-amber-400 font-mono">กำลังคำนวณ...</span>
             </div>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div class="bg-black/50 p-4 rounded-2xl border border-zinc-900 space-y-3">
-                <span class="text-yellow-500 font-bold block">// งอกคีย์และเติมกระสุนเครดิต</span>
+                <span class="text-yellow-500 font-bold block">// จัดการคีย์ผู้ใช้งานและให้สิทธิ์โหมดมหาประลัย</span>
                 <div class="flex gap-2">
                     <input type="text" id="targetKeyInput" placeholder="ชื่อคีย์..." class="w-1/2 px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-yellow-400 text-xs focus:outline-none">
-                    <input type="number" id="targetCreditInput" value="1000" placeholder="จำนวนเครดิต..." class="w-1/2 px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-emerald-400 text-xs text-center font-bold focus:outline-none">
+                    <input type="number" id="targetCreditInput" value="1000" class="w-1/2 px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-emerald-400 text-xs text-center font-bold focus:outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="manageSystem('admin_add_key')" class="bg-emerald-950 border border-emerald-800 text-emerald-400 py-2 rounded-xl hover:bg-emerald-900 font-bold cursor-pointer">➕ เพิ่มคีย์+เครดิต</button>
-                    <button onclick="manageSystem('admin_toggle_speed')" class="bg-amber-950 border border-amber-800 text-amber-400 py-2 rounded-xl hover:bg-amber-900 font-bold cursor-pointer">⚡ เปิด/ปิดโหมดเร็ว</button>
+                    <button onclick="manageSystem('admin_add_key')" class="bg-emerald-950 border border-emerald-800 text-emerald-400 py-2 rounded-xl font-bold cursor-pointer">➕ เพิ่มคีย์+เครดิต</button>
+                    <button onclick="manageSystem('admin_toggle_hyper_allow')" class="bg-purple-950 border border-purple-900 text-purple-400 py-2 rounded-xl font-bold cursor-pointer">☠️ ให้สิทธิ์มหาประลัย</button>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="manageSystem('admin_reset_key')" class="bg-blue-950 border border-blue-800 text-blue-400 py-2 rounded-xl hover:bg-blue-900 cursor-pointer">🔄 ปลดล็อกเครื่อง</button>
-                    <button onclick="manageSystem('admin_delete_key')" class="bg-red-950 border border-red-900 text-red-400 py-2 rounded-xl hover:bg-red-900 cursor-pointer">❌ ลบคีย์ถาวร</button>
+                    <button onclick="manageSystem('admin_reset_key')" class="bg-blue-950 border border-blue-800 text-blue-400 py-2 rounded-xl cursor-pointer">🔄 ปลดล็อกเครื่อง</button>
+                    <button onclick="manageSystem('admin_delete_key')" class="bg-red-950 border border-red-900 text-red-400 py-2 rounded-xl cursor-pointer">❌ ลบคีย์ทิ้ง</button>
                 </div>
             </div>
 
             <div class="bg-black/50 p-4 rounded-2xl border border-zinc-900 flex flex-col justify-between">
                 <div>
-                    <span class="text-red-500 font-bold block">// ปุ่มแดงสั่งระงับเว็บหลักชั่วคราว</span>
-                    <p class="text-zinc-500 text-[11px] mt-1">ถ้ากดปุ่มนี้ คนอื่นหรือเพื่อนๆ ทุกคนจะเด้งไปหน้าปิดปรับปรุงทันที ยกเว้นเราคนเดียวที่เข้าใช้บอร์ดนี้ได้ปกติ</p>
+                    <span class="text-red-500 font-bold block">// ปุ่มแดงล็อกเซิร์ฟเวอร์หนี</span>
+                    <p class="text-zinc-500 text-[11px] mt-1">เมื่อกดปุ่มนี้ ระบบจะปิดกั้นผู้ใช้ธรรมดาทันที ยกเว้นแอดมินภูมิคนเดียวที่ควบคุมหน้าจอนี้ได้</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
-                    <button onclick="manageSystem('admin_global_shutdown', 'true')" class="bg-red-600 border border-red-500 text-white py-3 rounded-xl hover:bg-red-700 font-black tracking-wider shadow-lg shadow-red-900/40 animate-pulse cursor-pointer">🚨 สั่งปิดเว็บหนี!</button>
+                    <button onclick="manageSystem('admin_global_shutdown', 'true')" class="bg-red-600 border border-red-500 text-white py-3 rounded-xl hover:bg-red-700 font-black tracking-wider animate-pulse cursor-pointer">🚨 สั่งปิดเว็บหนี!</button>
                     <button onclick="manageSystem('admin_global_shutdown', 'false')" class="bg-zinc-800 border border-zinc-700 text-emerald-400 py-3 rounded-xl hover:bg-zinc-700 font-bold cursor-pointer">🔓 เปิดระบบปกติ</button>
                 </div>
             </div>
         </div>
 
         <div class="bg-black/80 rounded-2xl p-4 border border-zinc-900 space-y-3">
-            <div class="flex justify-between items-center border-b border-zinc-900 pb-2">
-                <span class="text-cyan-400 font-bold flex items-center gap-1.5 animate-pulse">
-                    <span class="w-2 h-2 rounded-full bg-red-500"></span> 💻 ตารางงานคนยิงสดในระบบ
-                </span>
-            </div>
-            
+            <span class="text-cyan-400 font-bold flex items-center gap-1.5">💻 บอร์ดรายชื่อคีย์สดในระบบ</span>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-zinc-900 text-zinc-500 font-mono text-[10px]">
                             <th class="py-2 px-1">คีย์ผู้ใช้</th>
-                            <th class="py-2 px-1">กระสุนเหลือ</th>
-                            <th class="py-2 px-1">เป้าหมายที่โดน</th>
-                            <th class="py-2 px-1">คำล่าสุด</th>
+                            <th class="py-2 px-1">เครดิต</th>
+                            <th class="py-2 px-1">สิทธิ์มหาประลัย</th>
+                            <th class="py-2 px-1">เป้าหมาย</th>
                             <th class="py-2 px-1">เวลาล่าสุด</th>
                             <th class="py-2 px-1">สถานะ</th>
                             <th class="py-2 px-1 text-center">คุมระบบ</th>
                         </tr>
                     </thead>
-                    <tbody id="dashboardLiveBody" class="text-[11px] divide-y divide-zinc-900 text-gray-300">
-                        </tbody>
+                    <tbody id="dashboardLiveBody" class="text-[11px] divide-y divide-zinc-900 text-gray-300"></tbody>
                 </table>
             </div>
         </div>
@@ -186,12 +171,8 @@
         let shouldStop = false;
         let speedMode = 'normal';
         let dashboardInterval = null;
-        let quotaInterval = null;
 
-        const dynamicSlangMessages = [
-            "ฮั่นแน่ แอบมองเราอยู่ใช่ป่ะ รู้นะ 👁️‍ชม", "ความลับที่แกซ่อนไว้... เรารู้นะหึๆ 🤫",
-            "คิดว่าหลบพ้นหรอ ยินดีต้อนรับสู่ความจริง 💀", "อย่าเพิ่งนอน สิมาคุยกันก่อนนนน 😉", "ตื่นมาตอบก่อนนนนนน!!"
-        ];
+        const dynamicSlangMessages = ["ฮั่นแน่ แอบมองเราอยู่ใช่ป่ะ 👁️‍ชม", "คิดว่าหลบพ้นหรอหึๆ 💀", "อย่าเพิ่งนอน สิมาคุยกันก่อนนนน 😉"];
 
         window.onload = function() {
             const savedUser = localStorage.getItem('ngl_saved_username');
@@ -199,15 +180,23 @@
             const savedKey = localStorage.getItem('ngl_saved_key');
             if (savedKey) document.getElementById('accessKey').value = savedKey;
             
-            checkMaintenanceStatus();
-            setInterval(checkMaintenanceStatus, 10000); 
+            if (savedUser === 'mnn' || savedKey === 'Poom') {
+                checkSecretMenu('mnn');
+            }
 
-            if(savedUser === 'mnn' || savedKey === 'admin') checkSecretMenu('mnn');
+            checkMaintenanceStatus();
+            setInterval(checkMaintenanceStatus, 5000); 
         };
 
         async function checkMaintenanceStatus() {
             const key = document.getElementById('accessKey').value.trim();
-            if (key === 'admin' || key === 'mhon') return;
+            const savedKey = localStorage.getItem('ngl_saved_key') || '';
+            
+            if (key === 'Poom' || savedKey === 'Poom') {
+                document.getElementById('maintenanceScreen').classList.add('hidden');
+                document.getElementById('mainAppWidget').classList.remove('hidden');
+                return;
+            }
 
             try {
                 const response = await fetch('/api/submit', {
@@ -226,29 +215,26 @@
             } catch (e) {}
         }
 
-        function calculateDynamicProxyLimit(activeKeysCount) {
-            let baseSafe = 30000;
-            if (activeKeysCount > 0) {
-                baseSafe = Math.max(5000, 25000 - (activeKeysCount * 3500));
-            }
-            let roundedLimit = Math.floor(baseSafe / 1000) * 1000;
-            document.getElementById('proxySafeLimitText').innerText = `ไม่ควรส่งเกิน ${roundedLimit.toLocaleString()} นัด`;
-        }
-
         function switchSpeedMode(mode) {
             speedMode = mode;
             const normalBtn = document.getElementById('modeNormalBtn');
             const cyberBtn = document.getElementById('modeCyberBtn');
+            const hyperBtn = document.getElementById('modeHyperBtn');
             const delayZone = document.getElementById('delayInputZone');
 
+            normalBtn.className = "py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
+            cyberBtn.className = "py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
+            hyperBtn.className = "py-2 rounded-lg text-center font-bold text-zinc-600 hover:text-red-400 cursor-pointer";
+            delayZone.style.opacity = "1";
+
             if (mode === 'cyber') {
-                cyberBtn.className = "py-2 rounded-lg text-center font-black bg-gradient-to-r from-amber-500 to-red-600 text-white cursor-pointer shadow-lg animate-pulse";
-                normalBtn.className = "py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
+                cyberBtn.className = "py-2 rounded-lg text-center font-black bg-gradient-to-r from-amber-500 to-red-600 text-white cursor-pointer shadow-lg";
                 delayZone.style.opacity = "0.2";
+            } else if (mode === 'hyper') {
+                hyperBtn.className = "py-2 rounded-lg text-center font-black bg-gradient-to-r from-purple-600 to-red-600 text-white cursor-pointer shadow-lg animate-pulse";
+                delayZone.style.opacity = "0.05";
             } else {
                 normalBtn.className = "py-2 rounded-lg text-center font-black bg-red-600 text-white cursor-pointer shadow-lg";
-                cyberBtn.className = "py-2 rounded-lg text-center font-bold text-zinc-500 hover:text-gray-300 cursor-pointer";
-                delayZone.style.opacity = "1";
             }
         }
 
@@ -267,14 +253,15 @@
 
         function checkSecretMenu(val) {
             const panel = document.getElementById('developerPanel');
-            if (val.trim() === 'mnn') {
+            const key = document.getElementById('accessKey').value.trim();
+            if (val.trim() === 'mnn' && key === 'Poom') {
                 panel.classList.remove('hidden');
                 loadDatabaseData();
-                if(!dashboardInterval) dashboardInterval = setInterval(loadDatabaseData, 3000);
-            } else if(val.trim() === '') {
+                if (dashboardInterval) clearInterval(dashboardInterval); 
+                dashboardInterval = setInterval(loadDatabaseData, 3000);
+            } else if (val.trim() === '') {
                 panel.classList.add('hidden');
-                clearInterval(dashboardInterval);
-                dashboardInterval = null;
+                if (dashboardInterval) { clearInterval(dashboardInterval); dashboardInterval = null; }
             }
         }
 
@@ -282,6 +269,7 @@
             const targetKey = (actionType === 'admin_global_shutdown') ? null : (param1 || document.getElementById('targetKeyInput').value.trim());
             const targetCredit = document.getElementById('targetCreditInput').value.trim();
             const shutdownStatus = (actionType === 'admin_global_shutdown') ? param1 : null;
+            const adminKey = document.getElementById('accessKey').value.trim();
             
             try {
                 const response = await fetch('/api/submit', {
@@ -289,6 +277,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
                         action: actionType, 
+                        key: adminKey,
                         targetKey: targetKey, 
                         targetCredit: targetCredit,
                         shutdownStatus: shutdownStatus
@@ -299,64 +288,59 @@
                     alert(result.message);
                     loadDatabaseData();
                 } else { alert(result.error); }
-            } catch (err) { alert('ส่งสัญญาณไปฐานข้อมูลหลังบ้านไม่สำเร็จจ้า'); }
+            } catch (err) { alert('ส่งคำสั่งไปฐานข้อมูลไม่สำเร็จ'); }
         }
 
         async function loadDatabaseData() {
             const tbody = document.getElementById('dashboardLiveBody');
+            const adminKey = document.getElementById('accessKey').value.trim();
             try {
                 const response = await fetch('/api/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'admin_get_keys' })
+                    body: JSON.stringify({ action: 'admin_get_keys', key: adminKey })
                 });
                 const result = await response.json();
                 if (result.success) {
                     let rowsHtml = '';
-                    const keyEntries = Object.entries(result.keys || {});
-                    
-                    let activeCount = 0;
-                    let globalBlasts = 0;
+                    const now = Math.floor(Date.now() / 1000);
 
-                    keyEntries.forEach(([k, val]) => {
+                    Object.entries(result.keys || {}).forEach(([k, val]) => {
                         const target = val.currentAttackTarget || '-';
-                        const msg = val.lastMessageSent ? (val.lastMessageSent.length > 12 ? val.lastMessageSent.substring(0,12)+'...' : val.lastMessageSent) : '-';
-                        const time = val.lastActiveTime || '-';
+                        const timeStr = val.lastActiveTime || '-';
                         const credits = val.credits !== undefined ? val.credits : '♾️';
-                        
+                        const allowHyper = (val.allowHyperMode === true || val.allowHyperMode === "true") ? '✅ อนุญาตแล้ว' : '❌ บล็อก';
+                        let isBlastingReal = val.isBlasting === true || val.isBlasting === "true";
+                        if (isBlastingReal && val.lastTimestamp && (now - val.lastTimestamp > 15)) { 
+                            isBlastingReal = false;
+                        }
+
                         let statusBadge = '<span class="text-zinc-600">💤 นอนเล่น</span>';
-                        if(val.isBlasting === true || val.isBlasting === "true") {
+                        if (isBlastingReal) {
                             statusBadge = '<span class="text-emerald-400 font-bold animate-pulse">🔥 กำลังรัว</span>';
-                            activeCount++;
-                            globalBlasts += 45; 
-                        } else if(val.forceStopRequested === true || val.forceStopRequested === "true") {
-                            statusBadge = '<span class="text-amber-500 font-bold">[🛑 โดนสั่งตัด]</span>';
                         }
 
                         rowsHtml += `
                             <tr class="hover:bg-zinc-900/40">
                                 <td class="py-2 px-1 text-yellow-400 font-bold">${k}</td>
                                 <td class="py-2 px-1 text-emerald-400 font-bold font-mono">${credits}</td>
+                                <td class="py-2 px-1 text-purple-400 font-bold">${allowHyper}</td>
                                 <td class="py-2 px-1 text-red-400">@${target}</td>
-                                <td class="py-2 px-1 text-gray-400 font-mono">${msg}</td>
-                                <td class="py-2 px-1 text-zinc-500 font-mono">${time}</td>
+                                <td class="py-2 px-1 text-zinc-500 font-mono">${timeStr}</td>
                                 <td class="py-2 px-1">${statusBadge}</td>
                                 <td class="py-2 px-1 text-center">
-                                    <button onclick="manageSystem('admin_force_stop', '${k}')" class="bg-red-950 hover:bg-red-900 text-red-400 text-[10px] px-2 py-0.5 border border-red-800 rounded-md transition-colors cursor-pointer">สั่งระงับ</button>
+                                    <button onclick="manageSystem('admin_force_stop', '${k}')" class="bg-red-950 hover:bg-red-900 text-red-400 text-[10px] px-2 py-0.5 border border-red-800 rounded-md cursor-pointer">สั่งระงับ</button>
                                 </td>
                             </tr>`;
                     });
-                    tbody.innerHTML = rowsHtml || `<tr><td colspan="7" class="text-center py-4 text-zinc-600">ยังไม่มีคีย์ในฐานข้อมูลเลยแอดมิน</td></tr>`;
-                    
-                    document.getElementById('statActiveKeys').innerText = `${activeCount} เครื่อง`;
+                    tbody.innerHTML = rowsHtml || `<tr><td colspan="7" class="text-center py-4 text-zinc-600">ไม่มีข้อมูลคีย์</td></tr>`;
+                    document.getElementById('statActiveKeys').innerText = `${result.activeCount || 0} เครื่อง`;
                     document.getElementById('statTotalBlasts').innerText = `${result.globalCounter || 0} นัด`;
                     document.getElementById('statSystemStatus').innerHTML = (result.isSystemShutdown === true || result.isSystemShutdown === "true") 
-                        ? '<span class="text-red-500 font-black animate-pulse">🛑 ปิดระบบอยู่</span>' 
+                        ? '<span class="text-red-500 font-black animate-pulse">🛑 บล็อกเว็บหลักอยู่</span>' 
                         : '<span class="text-green-500">🟢 เปิดทำงานปกติ</span>';
-
-                    calculateDynamicProxyLimit(activeCount);
                 }
-            } catch (err) { console.log('บอร์ด Live อัปเดตหลุดช่วงชั่วคราว'); }
+            } catch (err) {}
         }
 
         async function startSending() {
@@ -366,7 +350,7 @@
             const count = parseInt(document.getElementById('count').value);
             const delayVal = parseFloat(document.getElementById('delay').value) * 1000;
 
-            if (!key || !username || !message) { alert('กรอกข้อมูลให้ครบก่อนดิแก!'); return; }
+            if (!key || !username || !message) { alert('กรอกข้อมูลให้ครบถ้วนก่อน!'); return; }
 
             localStorage.setItem('ngl_saved_username', username);
             localStorage.setItem('ngl_saved_key', key);
@@ -380,12 +364,16 @@
 
             let successCount = 0; let currentIndex = 0;
             const myMachineId = getOrGenerateDeviceId();
-            const CONCURRENCY_LIMIT = speedMode === 'cyber' ? 15 : 1;
+            
+            // ตั้งจำนวนท่อขนานพิกัดสูงสุดตามระดับโหมด
+            let CONCURRENCY_LIMIT = 1;
+            if (speedMode === 'cyber') CONCURRENCY_LIMIT = 15;
+            if (speedMode === 'hyper') CONCURRENCY_LIMIT = 60; // ปลดปล่อยพลังขนานสูงสุด
 
             async function sendWorker() {
                 while (currentIndex < count && !shouldStop) {
                     const taskIndex = currentIndex++;
-                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count} ข้อความ`;
+                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count} นัด`;
 
                     try {
                         const response = await fetch('/api/submit', {
@@ -402,27 +390,30 @@
                         });
                         const result = await response.json();
 
+                        if (result.notAllowHyper) {
+                            addLog(`❌ ปฏิเสธ: คีย์ของนายไม่ได้รับอนุญาตให้ใช้โหมดมหาประลัยนะแกร!`);
+                            shouldStop = true; break;
+                        }
                         if (result.isSystemOffline) {
-                            addLog(`🚨 ปิดระบบ: แอดมินใหญ่สั่งปิดระงับเว็บหลักหนีชั่วคราวแล้วจ้า!`);
+                            addLog(`🚨 ปิดระบบ: เซิร์ฟเวอร์โดนแอดมินล็อกดาวน์ชั่วคราว`);
                             shouldStop = true; break;
                         }
                         if (result.forceStopped) {
-                            addLog(`🚨 สัญญาณขาด: มีคนจิ้มสั่งหยุดการยิงคีย์ของนายแล้ว!`);
+                            addLog(`🚨 โดนตัดสัญญาณชีพจากบอร์ดแอดมิน!`);
                             shouldStop = true; break;
                         }
                         if (result.outOfCredits) {
-                            addLog(`🚫 กระสุนหมด: เครดิตคีย์ของนายหมดแล้วจ้า ไปขอเพิ่มด่วน!`);
+                            addLog(`🚫 กระสุนหมดคลังแล้วจ้า!`);
                             shouldStop = true; break;
                         }
 
                         if (response.ok) {
                             successCount++;
-                            addLog(`🚀 ยิงแตก! ส่งข้อความเข้าเป้าไปแล้ว [${successCount} นัด]`);
+                            addLog(`🚀 [${speedMode.toUpperCase()}] สั่งพ่นกระสุนออกจากท่อแล้ว [${successCount} นัด]`);
                         } else {
-                            addLog(`❌ ดอกนี้วืด: ${result.error || 'NGL ปัดคำขอทิ้ง'}`);
-                            if(response.status === 403) { shouldStop = true; break; } 
+                            addLog(`❌ วืด: ${result.error || 'NGL ปัดทิ้ง'}`);
                         }
-                    } catch (error) { addLog(`⚠️ บินอ้อมท่อ // สุ่มข้ามบล็อกเรียบร้อย`); }
+                    } catch (error) { addLog(`⚠️ บินอ้อมช่องแคบสำเร็จ`); }
 
                     if (CONCURRENCY_LIMIT === 1 && delayVal > 0) {
                         await new Promise(r => setTimeout(r, delayVal));
@@ -444,17 +435,9 @@
         }
 
         function stopSending() { shouldStop = true; }
-        function resetUI() {
-            isRunning = false;
-            document.getElementById('startBtn').classList.remove('hidden');
-            document.getElementById('stopBtn').classList.add('hidden');
-            document.getElementById('runningAnimation').classList.add('hidden');
-        }
-        function addLog(text) {
-            const logBox = document.getElementById('logBox');
-            logBox.innerHTML += `<div class="font-mono text-[9px] text-zinc-400">[${new Date().toLocaleTimeString()}] ${text}</div>`;
-            logBox.scrollTop = logBox.scrollHeight;
-        }
+        function resetUI() { isRunning = false; document.getElementById('startBtn').classList.remove('hidden'); document.getElementById('stopBtn').classList.add('hidden'); document.getElementById('runningAnimation').classList.add('hidden'); }
+        function addLog(text) { const logBox = document.getElementById('logBox'); logBox.innerHTML += `<div class="font-mono text-[9px] text-zinc-400">[${new Date().toLocaleTimeString()}] ${text}</div>`; logBox.scrollTop = logBox.scrollHeight; }
     </script>
 </body>
 </html>
+
