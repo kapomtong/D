@@ -3,170 +3,501 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3007X Automated Messaging System</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>3007X on top</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Prompt', 'Inter', sans-serif; background-color: #090d16; }
-        .glass-panel { background: rgba(13, 20, 38, 0.65); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .premium-glow { box-shadow: 0 0 40px rgba(59, 130, 246, 0.15); }
-        .gradient-text { background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f43f5e 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
+            background: radial-gradient(circle at 15% 10%, #1e40af 0%, #091d66 42%, #030c33 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-grid-blue {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .card-blue-white {
+            background: #ffffff;
+            border: 2px solid #bfdbfe;
+            box-shadow:
+                0 22px 50px -12px rgba(2, 12, 54, 0.75),
+                0 0 0 6px rgba(37, 99, 235, 0.22);
+        }
+
+        /* Button 1: 3D Tactile Push + Diagonal Shimmer + Ripple */
+        .btn-3d-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0039cb 0%, #1d4ed8 55%, #0ea5e9 100%);
+            box-shadow: 0 6px 0 #071e6e, 0 12px 24px rgba(13, 59, 179, 0.45);
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+        }
+        .btn-3d-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+        }
+        .btn-3d-shimmer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #071e6e, 0 16px 30px rgba(29, 78, 216, 0.55);
+        }
+        .btn-3d-shimmer:hover::before { left: 140%; }
+        .btn-3d-shimmer:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #071e6e, 0 4px 10px rgba(13, 59, 179, 0.35);
+        }
+
+        /* Button 2: Stop Button with Hazard Shake */
+        .btn-stop-hazard {
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            color: #dc2626;
+            border: 2px solid #dc2626;
+            box-shadow: 0 5px 0 #991b1b;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+        }
+        .btn-stop-hazard:hover {
+            background: #fef2f2;
+            animation: miniShake 0.35s ease-in-out;
+        }
+        .btn-stop-hazard:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #991b1b;
+        }
+        @keyframes miniShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px) rotate(-0.5deg); }
+            75% { transform: translateX(3px) rotate(0.5deg); }
+        }
+
+        /* Button 3: Mode Switch Pill */
+        .btn-mode {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-mode:hover:not(.active-mode-normal):not(.active-mode-cyber) {
+            transform: translateY(-1px);
+            background-color: #dbeafe;
+            color: #0a2e9c;
+        }
+        .btn-mode:active { transform: scale(0.96); }
+        .active-mode-normal {
+            background: linear-gradient(135deg, #0a2e9c, #2563eb);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+        }
+        .active-mode-cyber {
+            background: linear-gradient(135deg, #02134d, #1d4ed8, #38bdf8);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.45);
+        }
+
+        /* Button 4: Dice Spin */
+        .btn-dice:hover .dice-icon {
+            display: inline-block;
+            animation: diceSpin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-dice:active { transform: scale(0.94); }
+        @keyframes diceSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(190deg) scale(1.25); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Button 5: Wipe Fill Admin Buttons */
+        .btn-wipe {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: color 0.25s ease, transform 0.15s ease, border-color 0.25s ease;
+        }
+        .btn-wipe::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: #1d4ed8;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+            z-index: -1;
+        }
+        .btn-wipe:hover::after { transform: scaleX(1); }
+        .btn-wipe:hover {
+            color: #ffffff;
+            border-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+        .btn-wipe:active { transform: scale(0.96); }
+        .btn-wipe-danger::after { background: #dc2626; }
+        .btn-wipe-danger:hover { border-color: #dc2626; }
+        .btn-wipe-emerald::after { background: #059669; }
+        .btn-wipe-emerald:hover { border-color: #059669; }
+
+        /* Ripple */
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: scale(0);
+            animation: rippleAnim 0.55s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #eff6ff; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start p-6 text-slate-200">
+<body class="bg-grid-blue min-h-screen flex flex-col items-center justify-start p-4 sm:p-6 text-slate-800">
 
-    <div id="maintenanceScreen" class="hidden fixed inset-0 bg-[#060911] z-50 flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center border border-amber-500/30 mb-4 animate-bounce">
-            <span class="text-2xl">🔒</span>
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed top-5 right-5 z-50 hidden max-w-xs bg-white border-2 border-blue-600 text-blue-950 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-semibold">
+        <span id="toastIcon" class="text-lg">💬</span>
+        <span id="toastMessage" class="leading-snug"></span>
+    </div>
+
+    <!-- Maintenance Screen -->
+    <div id="maintenanceScreen" class="hidden fixed inset-0 bg-[#031242] z-50 flex flex-col items-center justify-center p-6 text-center text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center border-2 border-blue-300/40 mb-4 animate-bounce shadow-lg">
+            <span class="text-3xl">🔧</span>
         </div>
-        <h1 class="text-3xl font-black tracking-wider text-slate-100 uppercase">System Maintenance Active</h1>
-        <p class="text-base text-amber-400 font-medium mt-2">ระงับการให้บริการระบบชั่วคราวเนื่องจากอยู่ระหว่างปรับปรุงเซิร์ฟเวอร์</p>
-        <p class="text-xs text-slate-500 mt-1 max-w-sm">เจ้าหน้าที่กำลังดำเนินการปรับแต่งช่องสัญญาณโครงข่าย กรุณาเข้าใช้งานใหม่อีกครั้งในภายหลัง</p>
-        <div class="mt-8 px-5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 font-mono text-[11px] text-slate-400">
-            FRAMEWORK CORE: <span class="text-blue-500 font-bold">3007X UI</span>
+        <h1 class="text-3xl font-extrabold tracking-tight text-white">ปิดปรับปรุงระบบ</h1>
+        <p class="text-base text-blue-200 font-medium mt-2">กำลังอัปเดตระบบชั่วคราว กลับมาใช้งานได้เร็วๆ นี้</p>
+        <div class="mt-8 px-5 py-2 rounded-full bg-white text-blue-900 font-bold text-xs shadow-lg">
+            3007X on top
         </div>
     </div>
 
-    <div id="mainAppWidget" class="glass-panel rounded-3xl p-7 w-full max-w-md premium-glow mt-4 transition-all">
-        <div class="flex flex-col items-center text-center mb-6">
-            <div class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[10px] text-blue-400 font-mono uppercase tracking-widest mb-2">
-                Enterprise Edition v3007X
+    <!-- KEY LOGIN GATE -->
+    <div id="keyGateScreen" class="card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-8 transition-all">
+        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-6 text-center text-white mb-6 shadow-md">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-blue-900 text-[11px] font-bold tracking-wide mb-2.5 shadow-sm">
+                <span>🔐</span>
+                <span>ยืนยันสิทธิ์เข้าใช้งาน</span>
             </div>
-            <h1 class="text-2xl font-black tracking-tight text-white uppercase">
-                3007X <span class="gradient-text">AUTOMATION UI</span>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white drop-shadow">
+                3007X <span class="text-sky-200">on top</span>
             </h1>
-            <p class="text-[11px] text-slate-400 mt-1">ระบบทดสอบการรับส่งแพ็กเก็ตข้อมูลอัตโนมัติประสิทธิภาพสูง</p>
+            <p class="text-xs text-blue-100 mt-1">ใส่คีย์เพื่อเข้าสู่ระบบ</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); verifyAccessKey();" class="space-y-4">
+            <div>
+                <label for="gateKeyInput" class="block text-xs font-bold text-blue-950 mb-1.5">คีย์เข้าใช้งาน</label>
+                <input type="text" id="gateKeyInput" placeholder="กรอกคีย์ของคุณ..." autocomplete="off"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-950 placeholder-blue-300 font-mono text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+            </div>
+
+            <div id="gateErrorBox" class="hidden bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
+
+            <button id="gateSubmitBtn" type="submit" onclick="createRipple(event)"
+                class="btn-3d-shimmer w-full text-white font-extrabold py-3.5 rounded-2xl cursor-pointer tracking-wide text-sm flex items-center justify-center gap-2">
+                <span>เข้าใช้งาน</span>
+            </button>
+
+            <div id="demoFallbackWrap" class="hidden pt-1 text-center">
+                <button type="button" onclick="enterDemoMode()"
+                    class="text-xs font-bold text-blue-700 hover:text-blue-900 underline cursor-pointer">
+                    เปิดโหมดตัวอย่าง (ไม่มีเซิร์ฟเวอร์เชื่อมต่อ)
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainAppWidget" class="hidden card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-3 transition-all">
+        <!-- Top Status Bar -->
+        <div class="flex items-center justify-between gap-2 mb-3 text-xs">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>คีย์: <span id="activeKeyBadge" class="font-mono font-bold">-</span></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button id="toggleAdminBtn" type="button" onclick="toggleAdminPanel()"
+                    class="hidden btn-wipe bg-white border border-blue-600 text-blue-700 px-2.5 py-1 rounded-lg font-bold cursor-pointer text-[11px]">
+                    หน้าแอดมิน
+                </button>
+                <button type="button" onclick="logoutKey()"
+                    class="btn-wipe btn-wipe-danger bg-white border border-slate-300 text-slate-600 px-2.5 py-1 rounded-lg font-bold cursor-pointer text-[11px]">
+                    เปลี่ยนคีย์
+                </button>
+            </div>
+        </div>
+
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-5 text-center text-white mb-6 shadow-md">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
+                3007X <span class="text-sky-200">on top</span>
+            </h1>
+            <p class="text-xs text-blue-100 mt-1">ระบบส่งข้อความอัตโนมัติ</p>
         </div>
 
         <div class="space-y-4">
+            <!-- Mode Switch -->
             <div>
-                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">⚙️ เลือกโหมดการประมวลผล</label>
-                <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-900/60 text-xs">
-                    <button id="modeNormalBtn" onclick="switchSpeedMode('normal')" class="py-2.5 rounded-lg text-center font-semibold bg-blue-600 text-white cursor-pointer transition-all shadow">
-                        โหมดมาตรฐาน
+                <label class="block text-xs font-bold text-blue-950 mb-2">โหมดความเร็ว</label>
+                <div class="grid grid-cols-2 gap-2 bg-blue-50 p-1.5 rounded-2xl border-2 border-blue-200 text-xs">
+                    <button id="modeNormalBtn" type="button" onclick="switchSpeedMode('normal')"
+                        class="btn-mode active-mode-normal py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer">
+                        โหมดปกติ
                     </button>
-                    <button id="modeCyberBtn" onclick="switchSpeedMode('cyber')" class="py-2.5 rounded-lg text-center font-semibold text-slate-400 hover:text-white cursor-pointer transition-all">
-                        ⚡ ความเร็วสูงพิเศษ (×1000)
+                    <button id="modeCyberBtn" type="button" onclick="switchSpeedMode('cyber')"
+                        class="btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer">
+                        ⚡ เทอร์โบ (×1000)
                     </button>
                 </div>
             </div>
 
+            <!-- Target Profile -->
             <div>
-                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">🔑 คีย์ใบอนุญาตระบบ (Access Key)</label>
-                <input type="text" id="accessKey" placeholder="กรอกคีย์ตรวจสอบสิทธิ์ผู้ใช้งาน..." 
-                    class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-blue-400 placeholder-slate-700 font-mono text-sm focus:outline-none focus:border-blue-500 transition-colors">
-            </div>
-
-            <div>
-                <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">🎯 บัญชีผู้รับปลายทาง (Target Profile)</label>
-                <div class="flex items-center rounded-xl border border-slate-800 bg-slate-950 overflow-hidden focus-within:border-blue-500 transition-colors">
-                    <span class="bg-slate-900 px-3 py-2.5 text-xs font-mono text-slate-500 border-r border-slate-800 select-none">ngl.link/</span>
-                    <input type="text" id="username" placeholder="ระบุชื่อผู้ใช้ปลายทาง..." oninput="checkSecretMenu(this.value)"
-                        class="w-full px-3 py-2 bg-transparent text-emerald-400 text-sm focus:outline-none placeholder-slate-700">
+                <label for="username" class="block text-xs font-bold text-blue-950 mb-1.5">ชื่อบัญชีปลายทาง</label>
+                <div class="flex items-center rounded-xl border-2 border-blue-200 bg-blue-50/50 overflow-hidden focus-within:border-blue-600 focus-within:bg-white transition-all">
+                    <span class="bg-blue-700 px-3 py-2.5 text-xs font-mono font-bold text-white select-none">ngl.link/</span>
+                    <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้..." oninput="checkSecretMenu(this.value)"
+                        class="w-full px-3 py-2.5 bg-transparent text-blue-950 font-semibold text-sm focus:outline-none placeholder-blue-300">
                 </div>
             </div>
 
+            <!-- Message -->
             <div>
-                <div class="flex justify-between items-center mb-1">
-                    <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">💬 เนื้อหาข้อความ (Message Payload)</label>
-                    <button onclick="randomMessage()" class="text-[10px] text-purple-400 hover:text-purple-300 transition-colors cursor-pointer">[📋 สุ่มข้อความตัวอย่าง]</button>
+                <div class="flex justify-between items-center mb-1.5">
+                    <label for="message" class="text-xs font-bold text-blue-950">ข้อความที่จะส่ง</label>
+                    <button type="button" onclick="randomMessage()"
+                        class="btn-dice inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
+                        <span class="dice-icon">🎲</span>
+                        <span>สุ่มข้อความ</span>
+                    </button>
                 </div>
-                <textarea id="message" rows="2" placeholder="พิมพ์ข้อความที่ต้องการส่งข้อมูลอัตโนมัติ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-slate-200 placeholder-slate-700 text-sm focus:outline-none focus:border-blue-500 resize-none"></textarea>
+                <textarea id="message" rows="2" placeholder="พิมพ์ข้อความ..."
+                    class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-950 placeholder-blue-300 text-sm focus:outline-none focus:border-blue-600 focus:bg-white resize-none transition-all"></textarea>
             </div>
 
+            <!-- Count & Delay -->
             <div class="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                    <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">📦 จำนวนรอบคำขอ</label>
-                    <input type="number" id="count" value="100" min="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-blue-400 text-center font-bold focus:outline-none focus:border-blue-500">
+                    <label for="count" class="block text-xs font-bold text-blue-950 mb-1.5">จำนวนรอบ</label>
+                    <input type="number" id="count" value="100" min="1"
+                        class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
                 </div>
-                <div id="delayZone">
-                    <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">⏳ ระยะเวลาหน่วง (วินาที)</label>
-                    <input type="number" id="delay" value="1.0" min="0.1" step="0.1" class="w-full px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-950 text-blue-400 text-center font-bold focus:outline-none focus:border-blue-500">
+                <div id="delayZone" class="transition-opacity duration-200">
+                    <label for="delay" class="block text-xs font-bold text-blue-950 mb-1.5">หน่วงเวลา (วินาที)</label>
+                    <input type="number" id="delay" value="1.0" min="0.1" step="0.1"
+                        class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
                 </div>
             </div>
 
+            <!-- Action Buttons -->
             <div class="pt-2">
-                <button id="startBtn" onclick="startSending()" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-semibold py-3 rounded-xl shadow-lg hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer tracking-wide text-sm">🚀 เริ่มต้นส่งสัญญาณระบบ</button>
-                <button id="stopBtn" onclick="stopSending()" class="hidden w-full bg-slate-900 text-rose-500 border border-rose-500/20 font-semibold py-3 rounded-xl hover:bg-slate-850 active:scale-[0.99] transition-all cursor-pointer tracking-wide text-sm">🛑 สั่งระงับการทำงานทันที</button>
+                <button id="startBtn" type="button" onclick="createRipple(event); startSending()"
+                    class="btn-3d-shimmer w-full text-white font-extrabold py-3.5 rounded-2xl cursor-pointer tracking-wide text-sm flex items-center justify-center gap-2">
+                    <span>🚀 เริ่มส่ง</span>
+                </button>
+                <button id="stopBtn" type="button" onclick="stopSending()"
+                    class="hidden btn-stop-hazard w-full font-extrabold py-3.5 rounded-2xl cursor-pointer tracking-wide text-sm flex items-center justify-center gap-2">
+                    <span>🛑 หยุดส่ง</span>
+                </button>
             </div>
         </div>
 
-        <div id="statusSection" class="hidden mt-5 pt-4 border-t border-slate-900 space-y-2.5">
-            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-900 text-xs">
-                <span class="text-slate-500">สถานะการส่งข้อมูลเสร็จสิ้น:</span>
-                <span id="progressText" class="font-bold text-blue-400 font-mono">0 / 0 คำขอ</span>
+        <!-- Status & Log Section -->
+        <div id="statusSection" class="hidden mt-6 pt-4 border-t-2 border-blue-100 space-y-2.5">
+            <div class="flex justify-between items-center bg-blue-900 text-white p-3 rounded-xl text-xs shadow-sm">
+                <span class="font-medium text-blue-100">ความคืบหน้า:</span>
+                <span id="progressText" class="font-extrabold text-white font-mono text-sm">0 / 0</span>
             </div>
-            <div id="logBox" class="bg-slate-950 rounded-xl p-3 text-[10px] max-h-28 overflow-y-auto text-slate-500 space-y-1 border border-slate-900 font-mono"></div>
+            <div id="logBox" class="bg-blue-50 rounded-xl p-3 text-[11px] max-h-32 overflow-y-auto text-blue-900 space-y-1 border-2 border-blue-200 font-mono"></div>
         </div>
     </div>
 
-    <div id="developerPanel" class="hidden mt-6 bg-[#0c101d] border border-blue-500/20 rounded-3xl p-6 w-full max-w-3xl shadow-2xl text-xs mb-10 animate-fade-in">
-        <div class="flex justify-between items-center border-b border-slate-900 pb-3 mb-4">
-            <h2 class="font-bold text-sm tracking-wide uppercase text-slate-100">🛰️ 3007X Firebase Administrative Operations Control</h2>
-            <span class="bg-blue-500/10 text-blue-400 px-2 py-0.5 border border-blue-500/20 rounded text-[9px] font-mono uppercase">Root Access</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 text-slate-300">
-            <div class="bg-slate-950 p-3 rounded-xl border border-slate-900">
-                <p class="text-slate-500 text-[10px] font-semibold uppercase">ปริมาณคำขอสะสมทั่วโลก</p>
-                <p id="statTotalBlasts" class="text-lg font-bold text-blue-400 font-mono mt-1">0 คำขอ</p>
+    <!-- FULL ADMIN PANEL -->
+    <div id="developerPanel" class="hidden mt-6 bg-white border-2 border-blue-300 rounded-3xl p-6 w-full max-w-5xl shadow-2xl text-xs mb-10">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-blue-100 pb-3 mb-4">
+            <div class="flex items-center gap-2">
+                <h2 class="font-extrabold text-base text-blue-950">3007X on top — ระบบจัดการแอดมิน</h2>
+                <span class="bg-blue-700 text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold">ADMIN</span>
             </div>
-            <div class="bg-slate-950 p-3 rounded-xl border border-slate-900">
-                <p class="text-slate-500 text-[10px] font-semibold uppercase">เซสชันที่กำลังดำเนินการอยู่</p>
-                <p id="statActiveKeys" class="text-lg font-bold text-emerald-400 font-mono mt-1">0 เซสชัน</p>
-            </div>
-            <div class="bg-slate-950 p-3 rounded-xl border border-slate-900">
-                <p class="text-slate-500 text-[10px] font-semibold uppercase">สถานะเกตเวย์หน้าเว็บ</p>
-                <p id="statSystemStatus" class="text-lg font-bold text-emerald-500 mt-1">🟢 เปิดใช้งานระบบปกติ</p>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="loadDatabaseData()" class="btn-wipe bg-white border border-blue-600 text-blue-700 px-3 py-1 rounded-lg font-bold cursor-pointer">
+                    🔄 รีเฟรชข้อมูล
+                </button>
+                <button type="button" onclick="document.getElementById('developerPanel').classList.add('hidden')" class="btn-wipe btn-wipe-danger bg-white border border-slate-300 text-slate-600 px-3 py-1 rounded-lg font-bold cursor-pointer">
+                    ซ่อนแผง
+                </button>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-900/60 space-y-3">
-                <span class="text-blue-400 font-semibold block">// จัดการโครงสร้างสิทธิ์คีย์ผู้ใช้</span>
-                <div class="flex gap-2">
-                    <input type="text" id="targetKeyInput" placeholder="กรอกชื่อคีย์ที่ต้องการระบุ..." class="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-yellow-400 text-xs focus:outline-none font-mono">
+        <!-- Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+            <div class="bg-blue-900 text-white p-3.5 rounded-2xl shadow-sm">
+                <p class="text-blue-200 text-[11px] font-semibold">ยอดส่งรวมทั้งหมด</p>
+                <p id="statTotalBlasts" class="text-lg font-extrabold text-white font-mono mt-1">0</p>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
+                <p class="text-blue-700 text-[11px] font-semibold">คีย์ทั้งหมด</p>
+                <p id="statTotalKeys" class="text-lg font-extrabold text-blue-950 font-mono mt-1">0</p>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
+                <p class="text-blue-700 text-[11px] font-semibold">กำลังส่งอยู่</p>
+                <p id="statActiveKeys" class="text-lg font-extrabold text-blue-950 font-mono mt-1">0</p>
+            </div>
+            <div class="bg-blue-50 border-2 border-blue-200 p-3.5 rounded-2xl">
+                <p class="text-blue-700 text-[11px] font-semibold">สถานะเว็บ</p>
+                <p id="statSystemStatus" class="text-sm font-extrabold text-emerald-600 mt-1.5">🟢 เปิดปกติ</p>
+            </div>
+        </div>
+
+        <!-- Create Key + Global Control -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+            <div class="lg:col-span-2 bg-blue-50/70 p-4 rounded-2xl border-2 border-blue-200 space-y-3">
+                <span class="text-blue-950 font-extrabold block text-sm">สร้างคีย์ใหม่</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="flex gap-1.5">
+                        <input type="text" id="newKeyName" placeholder="ชื่อคีย์ เช่น VIP-01"
+                            class="w-full px-3 py-2 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600 font-mono">
+                        <button type="button" onclick="generateRandomKeyName()" class="btn-dice px-3 py-2 bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white rounded-xl font-bold cursor-pointer shrink-0">
+                            <span class="dice-icon">🎲</span> สุ่ม
+                        </button>
+                    </div>
+                    <input type="text" id="newKeyNote" placeholder="หมายเหตุ / ชื่อลูกค้า (ไม่ใส่ก็ได้)"
+                        class="w-full px-3 py-2 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600">
+                    <div>
+                        <label class="block text-[10px] font-bold text-blue-800 mb-1">จำกัดรอบ (0 = ไม่จำกัด)</label>
+                        <input type="number" id="newKeyMaxCount" value="0" min="0"
+                            class="w-full px-3 py-2 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-blue-800 mb-1">อายุการใช้งาน</label>
+                        <select id="newKeyExpiryPreset"
+                            class="w-full px-3 py-2 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600">
+                            <option value="0">ไม่หมดอายุ</option>
+                            <option value="1">1 วัน</option>
+                            <option value="7">7 วัน</option>
+                            <option value="30">30 วัน</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="manageSystem('admin_add_key')" class="bg-emerald-950/40 border border-emerald-900 text-emerald-400 py-2 rounded-xl hover:bg-emerald-900/60 font-semibold cursor-pointer">➕ ลงทะเบียนคีย์</button>
-                    <button onclick="manageSystem('admin_delete_key')" class="bg-rose-950/40 border border-rose-900 text-rose-400 py-2 rounded-xl hover:bg-rose-900/60 font-semibold cursor-pointer">❌ ลบคีย์ออกจากระบบ</button>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="inline-flex items-center gap-1.5 font-bold text-blue-950 cursor-pointer">
+                            <input type="checkbox" id="newKeySpeed" class="w-4 h-4 accent-blue-600 rounded">
+                            <span>ให้สิทธิ์เทอร์โบ (×1000)</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 font-bold text-blue-950 cursor-pointer">
+                            <input type="checkbox" id="newKeyAdmin" class="w-4 h-4 accent-blue-600 rounded">
+                            <span>ให้สิทธิ์แอดมิน</span>
+                        </label>
+                    </div>
+                    <button type="button" onclick="createNewKey()"
+                        class="btn-wipe btn-wipe-emerald bg-white border-2 border-emerald-600 text-emerald-700 px-5 py-2 rounded-xl font-extrabold cursor-pointer">
+                        ➕ เพิ่มคีย์เข้าสู่ระบบ
+                    </button>
                 </div>
             </div>
 
-            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-900/60 flex flex-col justify-between">
+            <div class="bg-blue-50/70 p-4 rounded-2xl border-2 border-blue-200 flex flex-col justify-between">
                 <div>
-                    <span class="text-rose-400 font-semibold block">// ควบคุมสถานะความพร้อมใช้งานเกตเวย์</span>
-                    <p class="text-slate-500 text-[11px] mt-1">เมื่อทำการปิดเกตเวย์หลัก คีย์ผู้ใช้ทั่วไปทั้งหมดจะถูกตัดการทำงานและส่งไปยังหน้าแจ้งเตือนทันที ยกเว้นคีย์พิเศษที่ชื่อ "Poom" จะยังคงทำงานได้ตามปกติ</p>
+                    <span class="text-blue-950 font-extrabold block text-sm">ปิด-เปิดเว็บทั้งระบบ</span>
+                    <p class="text-blue-800/80 text-[11px] mt-1.5 leading-relaxed">
+                        ถ้าปิดเว็บ ผู้ใช้ทั่วไปจะเข้าหน้าหลักไม่ได้ ยกเว้นคีย์ถาวร (Poom, admin, mhon)
+                    </p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-3">
-                    <button onclick="manageSystem('admin_global_shutdown', 'true')" class="bg-rose-600 text-white py-2 rounded-xl font-semibold hover:bg-rose-700 cursor-pointer">🚨 สั่งระงับระบบภายนอก</button>
-                    <button onclick="manageSystem('admin_global_shutdown', 'false')" class="bg-slate-800 text-emerald-400 py-2 rounded-xl font-semibold hover:bg-slate-700 cursor-pointer">🔓 เปิดระบบสู่สาธารณะ</button>
+                    <button type="button" onclick="manageSystem('admin_global_shutdown', 'true')"
+                        class="btn-stop-hazard py-2.5 rounded-xl font-bold cursor-pointer">🚨 ปิดเว็บ</button>
+                    <button type="button" onclick="manageSystem('admin_global_shutdown', 'false')"
+                        class="btn-wipe bg-white border-2 border-blue-600 text-blue-700 py-2.5 rounded-xl font-bold cursor-pointer">🔓 เปิดเว็บ</button>
                 </div>
             </div>
         </div>
 
-        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-900 space-y-3">
-            <span class="text-blue-400 font-semibold block">// ประวัติความเคลื่อนไหวและสถิติเซสชันการส่งข้อมูล</span>
+        <!-- Search & Filter -->
+        <div class="bg-blue-50/70 rounded-2xl p-4 border-2 border-blue-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-blue-950 font-extrabold text-sm">รายการคีย์ทั้งหมด</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="adminSearchInput" oninput="renderKeysTable()" placeholder="ค้นหาคีย์ หรือ หมายเหตุ..."
+                        class="px-3 py-1.5 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600">
+                    <select id="adminFilterSelect" onchange="renderKeysTable()"
+                        class="px-3 py-1.5 bg-white border-2 border-blue-200 rounded-xl text-blue-950 text-xs focus:outline-none focus:border-blue-600 font-semibold">
+                        <option value="all">ทั้งหมด</option>
+                        <option value="active">กำลังส่ง</option>
+                        <option value="blocked">ถูกระงับ</option>
+                        <option value="turbo">มีเทอร์โบ</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-900 text-slate-500 font-mono text-[10px]">
-                            <th class="py-2 px-1">ชื่อคีย์</th>
-                            <th class="py-2 px-1">บัญชีปลายทาง</th>
-                            <th class="py-2 px-1">ข้อมูลส่งล่าสุด</th>
-                            <th class="py-2 px-1">แสตมป์เวลา</th>
-                            <th class="py-2 px-1">สิทธิ์โหมดความเร็วสูง</th>
-                            <th class="py-2 px-1">สถานะปัจจุบัน</th>
-                            <th class="py-2 px-1 text-center">มาตรการควบคุม</th>
+                        <tr class="border-b-2 border-blue-200 text-blue-900 text-[11px]">
+                            <th class="py-2 px-2">ชื่อคีย์</th>
+                            <th class="py-2 px-2">หมายเหตุ</th>
+                            <th class="py-2 px-2">ใช้ไป / โควตา</th>
+                            <th class="py-2 px-2">วันหมดอายุ</th>
+                            <th class="py-2 px-2">เป้าหมายล่าสุด</th>
+                            <th class="py-2 px-2">เทอร์โบ</th>
+                            <th class="py-2 px-2">สถานะ</th>
+                            <th class="py-2 px-2 text-center">จัดการ</th>
                         </tr>
                     </thead>
-                    <tbody id="dashboardLiveBody" class="divide-y divide-slate-900 text-slate-300 font-mono text-[11px]"></tbody>
+                    <tbody id="dashboardLiveBody" class="divide-y divide-blue-100 text-blue-950 font-mono text-[11px]"></tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT KEY MODAL -->
+    <div id="editKeyModal" class="hidden fixed inset-0 bg-blue-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white border-2 border-blue-300 rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-blue-100 pb-3">
+                <h3 class="text-base font-extrabold text-blue-950">แก้ไขคีย์: <span id="editModalKeyTitle" class="font-mono text-blue-700"></span></h3>
+                <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-rose-600 font-bold text-lg cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-blue-950 mb-1">หมายเหตุ</label>
+                    <input type="text" id="editKeyNote" class="w-full px-3 py-2 border-2 border-blue-200 rounded-xl focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-blue-950 mb-1">โควตาสูงสุด (0 = ไม่จำกัด)</label>
+                    <input type="number" id="editKeyMaxCount" min="0" class="w-full px-3 py-2 border-2 border-blue-200 rounded-xl font-mono focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block font-bold text-blue-950 mb-1">ตั้งวันหมดอายุใหม่ (เว้นว่าง = ไม่หมดอายุ)</label>
+                    <input type="datetime-local" id="editKeyExpiry" class="w-full px-3 py-2 border-2 border-blue-200 rounded-xl font-mono focus:outline-none focus:border-blue-600">
+                </div>
+                <div class="flex items-center gap-4 pt-1">
+                    <label class="inline-flex items-center gap-1.5 font-bold text-blue-950 cursor-pointer">
+                        <input type="checkbox" id="editKeySpeed" class="w-4 h-4 accent-blue-600">
+                        <span>สิทธิ์เทอร์โบ</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 font-bold text-blue-950 cursor-pointer">
+                        <input type="checkbox" id="editKeyAdmin" class="w-4 h-4 accent-blue-600">
+                        <span>สิทธิ์แอดมิน</span>
+                    </label>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 font-bold text-xs cursor-pointer hover:bg-slate-50">ยกเลิก</button>
+                <button type="button" onclick="saveKeyEdits()" class="btn-wipe bg-white border-2 border-blue-600 text-blue-700 px-5 py-2 rounded-xl font-extrabold text-xs cursor-pointer">บันทึก</button>
             </div>
         </div>
     </div>
@@ -176,29 +507,179 @@
         let shouldStop = false;
         let speedMode = 'normal';
         let dashboardTimer = null;
+        let toastTimer = null;
+        let activeKey = '';
+        let isCurrentUserAdmin = false;
+        let isDemoMode = false;
+        let cachedKeys = {};
+        let editingKeyName = '';
 
-        const structuralPayloadTemplates = [
-            "ระบบตรวจสอบความเสถียรของเกตเวย์เครือข่ายอัตโนมัติ - สตรีมทดสอบสำเร็จเรียบร้อย",
-            "Automated system packet delivery checkpoint test logs.",
-            "การเชื่อมต่อ API เสร็จสิ้น คิวส่งคำขอเข้าสู่โหมดพร้อมทำงาน",
-            "ขอบคุณที่สละเวลาตรวจสอบความพร้อมใช้งานของเซิร์ฟเวอร์หลัก"
+        const sampleMessages = [
+            "ทักทายครับ วันนี้เป็นไงบ้าง",
+            "ทำอะไรอยู่ครับ",
+            "แวะมาทักเฉยๆ ครับ",
+            "ทดสอบระบบส่งข้อความ"
         ];
 
-        window.onload = function() {
-            const savedUser = localStorage.getItem('ngl_saved_username'); if (savedUser) document.getElementById('username').value = savedUser;
-            const savedKey = localStorage.getItem('ngl_saved_key'); if (savedKey) document.getElementById('accessKey').value = savedKey;
-            checkMaintenanceStatus();
+        function showToast(msg, icon = '💬') {
+            const box = document.getElementById('toastBox');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            if (!box || !msgEl || !iconEl) return;
+            iconEl.textContent = icon;
+            msgEl.textContent = msg;
+            box.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function createRipple(event) {
+            const button = event.currentTarget;
+            if (!button) return;
+            const circle = document.createElement('span');
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            const rect = button.getBoundingClientRect();
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${(event.clientX || rect.left + radius) - rect.left - radius}px`;
+            circle.style.top = `${(event.clientY || rect.top + radius) - rect.top - radius}px`;
+            circle.classList.add('ripple-circle');
+            const existing = button.querySelector('.ripple-circle');
+            if (existing) existing.remove();
+            button.appendChild(circle);
+            setTimeout(() => circle.remove(), 600);
+        }
+
+        window.onload = async function() {
+            let savedUser = '';
+            let savedKey = '';
+            try {
+                savedUser = localStorage.getItem('ngl_saved_username') || '';
+                savedKey = localStorage.getItem('ngl_saved_key') || '';
+            } catch (e) {}
+            if (savedUser) document.getElementById('username').value = savedUser;
+            if (savedKey) {
+                document.getElementById('gateKeyInput').value = savedKey;
+                await verifyAccessKey(true);
+            }
             setInterval(checkMaintenanceStatus, 6000);
-            if(savedUser === 'mnn' || savedKey === 'admin') checkSecretMenu('mnn');
         };
 
-        async function checkMaintenanceStatus() {
-            const key = document.getElementById('accessKey').value.trim();
+        async function verifyAccessKey(silent = false) {
+            const inputEl = document.getElementById('gateKeyInput');
+            const errBox = document.getElementById('gateErrorBox');
+            const key = inputEl.value.trim();
+            errBox.classList.add('hidden');
+
+            if (!key) {
+                if (!silent) {
+                    errBox.textContent = 'กรุณาใส่คีย์ก่อนเข้าใช้งาน';
+                    errBox.classList.remove('hidden');
+                }
+                return;
+            }
+
             try {
                 const response = await fetch('/api/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'check_maintenance', key: key })
+                    body: JSON.stringify({ action: 'verify_key', key: key })
+                });
+                const result = await response.json();
+
+                if (result.isSystemOffline) {
+                    document.getElementById('maintenanceScreen').classList.remove('hidden');
+                    document.getElementById('keyGateScreen').classList.add('hidden');
+                    return;
+                }
+
+                if (response.ok && result.success) {
+                    unlockAppWithKey(key, Boolean(result.isAdmin), false);
+                } else {
+                    if (!silent) {
+                        errBox.textContent = result.error || 'คีย์ไม่ถูกต้อง';
+                        errBox.classList.remove('hidden');
+                    }
+                }
+            } catch (err) {
+                if (!silent) {
+                    errBox.textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (หากดูตัวอย่างหน้าเว็บ กดปุ่มด้านล่าง)';
+                    errBox.classList.remove('hidden');
+                    document.getElementById('demoFallbackWrap').classList.remove('hidden');
+                }
+            }
+        }
+
+        function enterDemoMode() {
+            const key = document.getElementById('gateKeyInput').value.trim() || 'admin';
+            cachedKeys = {
+                'VIP-001': { note: 'ลูกค้าตัวอย่าง', usedCount: 25, maxCount: 500, isSpeedAllowed: true, isAdmin: false, isBlasting: false, forceStopRequested: false, currentAttackTarget: 'user_test' },
+                'TEST-002': { note: 'ทดลองใช้', usedCount: 10, maxCount: 100, isSpeedAllowed: false, isAdmin: false, isBlasting: false, forceStopRequested: true, currentAttackTarget: '-' }
+            };
+            unlockAppWithKey(key, true, true);
+            showToast('เปิดโหมดตัวอย่างแล้ว (ข้อมูลจำลอง)', 'ℹ️');
+        }
+
+        function unlockAppWithKey(key, isAdmin, demo) {
+            activeKey = key;
+            isCurrentUserAdmin = isAdmin;
+            isDemoMode = demo;
+
+            try { localStorage.setItem('ngl_saved_key', key); } catch (e) {}
+
+            document.getElementById('activeKeyBadge').textContent = key;
+            document.getElementById('keyGateScreen').classList.add('hidden');
+            document.getElementById('mainAppWidget').classList.remove('hidden');
+
+            const adminBtn = document.getElementById('toggleAdminBtn');
+            if (isAdmin) {
+                adminBtn.classList.remove('hidden');
+            } else {
+                adminBtn.classList.add('hidden');
+            }
+
+            if (document.getElementById('username').value.trim() === 'mnn') {
+                checkSecretMenu('mnn');
+            }
+        }
+
+        function logoutKey() {
+            activeKey = '';
+            isCurrentUserAdmin = false;
+            isDemoMode = false;
+            shouldStop = true;
+            try { localStorage.removeItem('ngl_saved_key'); } catch (e) {}
+            document.getElementById('mainAppWidget').classList.add('hidden');
+            document.getElementById('developerPanel').classList.add('hidden');
+            document.getElementById('keyGateScreen').classList.remove('hidden');
+            if (dashboardTimer) {
+                clearInterval(dashboardTimer);
+                dashboardTimer = null;
+            }
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('developerPanel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                loadDatabaseData();
+                if (!dashboardTimer && !isDemoMode) dashboardTimer = setInterval(loadDatabaseData, 3000);
+            } else {
+                panel.classList.add('hidden');
+                if (dashboardTimer) {
+                    clearInterval(dashboardTimer);
+                    dashboardTimer = null;
+                }
+            }
+        }
+
+        async function checkMaintenanceStatus() {
+            if (!activeKey || isDemoMode) return;
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'check_maintenance', key: activeKey })
                 });
                 const result = await response.json();
                 if (result.isShutdown === true && result.bypass !== true) {
@@ -218,18 +699,18 @@
             const delayZone = document.getElementById('delayZone');
 
             if (mode === 'cyber') {
-                cyberBtn.className = "py-2.5 rounded-lg text-center font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white cursor-pointer shadow shadow-purple-500/20";
-                normalBtn.className = "py-2.5 rounded-lg text-center font-semibold text-slate-400 hover:text-white cursor-pointer";
-                delayZone.style.opacity = "0.15";
+                cyberBtn.className = "btn-mode active-mode-cyber py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer";
+                normalBtn.className = "btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer";
+                delayZone.style.opacity = "0.25";
             } else {
-                normalBtn.className = "py-2.5 rounded-lg text-center font-bold bg-blue-600 text-white cursor-pointer shadow";
-                cyberBtn.className = "py-2.5 rounded-lg text-center font-semibold text-slate-400 hover:text-white cursor-pointer";
+                normalBtn.className = "btn-mode active-mode-normal py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer";
+                cyberBtn.className = "btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer";
                 delayZone.style.opacity = "1";
             }
         }
 
         function randomMessage() {
-            document.getElementById('message').value = structuralPayloadTemplates[Math.floor(Math.random() * structuralPayloadTemplates.length)];
+            document.getElementById('message').value = sampleMessages[Math.floor(Math.random() * sampleMessages.length)];
         }
 
         function checkSecretMenu(val) {
@@ -237,29 +718,146 @@
             if (val.trim() === 'mnn') {
                 panel.classList.remove('hidden');
                 loadDatabaseData();
-                if(!dashboardTimer) dashboardTimer = setInterval(loadDatabaseData, 3000);
-            } else if(val.trim() === '') {
+                if (!dashboardTimer && !isDemoMode) dashboardTimer = setInterval(loadDatabaseData, 3000);
+            } else if (val.trim() === '' && !isCurrentUserAdmin) {
                 panel.classList.add('hidden');
-                clearInterval(dashboardTimer); dashboardTimer = null;
+                if (dashboardTimer) {
+                    clearInterval(dashboardTimer);
+                    dashboardTimer = null;
+                }
             }
         }
 
-        async function manageSystem(actionType, param1 = null) {
-            const targetKey = (actionType === 'admin_global_shutdown') ? null : (param1 || document.getElementById('targetKeyInput').value.trim());
+        function generateRandomKeyName() {
+            const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+            document.getElementById('newKeyName').value = `3007X-${rand}`;
+        }
+
+        async function createNewKey() {
+            const targetKey = document.getElementById('newKeyName').value.trim();
+            const note = document.getElementById('newKeyNote').value.trim();
+            const maxCount = parseInt(document.getElementById('newKeyMaxCount').value, 10) || 0;
+            const days = parseInt(document.getElementById('newKeyExpiryPreset').value, 10) || 0;
+            const isSpeedAllowed = document.getElementById('newKeySpeed').checked;
+            const isAdmin = document.getElementById('newKeyAdmin').checked;
+
+            if (!targetKey) {
+                showToast('กรุณาใส่ชื่อคีย์ก่อนเพิ่ม', '⚠️');
+                return;
+            }
+
+            const expiresAt = days > 0 ? new Date(Date.now() + days * 86400000).toISOString() : null;
+
+            if (isDemoMode) {
+                cachedKeys[targetKey] = { note, maxCount, usedCount: 0, expiresAt, isSpeedAllowed, isAdmin, isBlasting: false, forceStopRequested: false, currentAttackTarget: '-' };
+                renderKeysTable();
+                document.getElementById('newKeyName').value = '';
+                showToast(`เพิ่มคีย์ "${targetKey}" (Demo)`, '✅');
+                return;
+            }
+
+            await manageSystem('admin_add_key', targetKey, { note, maxCount, expiresAt, isSpeedAllowed, isAdmin });
+            document.getElementById('newKeyName').value = '';
+            document.getElementById('newKeyNote').value = '';
+        }
+
+        async function manageSystem(actionType, param1 = null, extra = {}) {
+            const targetKey = (actionType === 'admin_global_shutdown') ? null : param1;
             const shutdownStatus = (actionType === 'admin_global_shutdown') ? param1 : null;
+
+            if (isDemoMode) {
+                if (actionType === 'admin_toggle_speed' && cachedKeys[targetKey]) cachedKeys[targetKey].isSpeedAllowed = !cachedKeys[targetKey].isSpeedAllowed;
+                if (actionType === 'admin_force_stop' && cachedKeys[targetKey]) cachedKeys[targetKey].forceStopRequested = true;
+                if (actionType === 'admin_unblock_key' && cachedKeys[targetKey]) cachedKeys[targetKey].forceStopRequested = false;
+                if (actionType === 'admin_reset_key' && cachedKeys[targetKey]) { cachedKeys[targetKey].usedCount = 0; cachedKeys[targetKey].forceStopRequested = false; }
+                if (actionType === 'admin_delete_key') delete cachedKeys[targetKey];
+                renderKeysTable();
+                showToast('อัปเดตข้อมูลแล้ว (Demo)', '✅');
+                return;
+            }
+
             try {
                 const response = await fetch('/api/submit', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: actionType, targetKey: targetKey, shutdownStatus: shutdownStatus })
+                    body: JSON.stringify({
+                        action: actionType,
+                        targetKey: targetKey,
+                        shutdownStatus: shutdownStatus,
+                        ...extra
+                    })
                 });
                 const result = await response.json();
-                alert(result.message || result.error);
+                showToast(result.message || result.error || 'ดำเนินการเรียบร้อย', response.ok ? '✅' : '⚠️');
                 loadDatabaseData();
-            } catch (err) { alert('ไม่สามารถเชื่อมต่อไปยังปลายทาง Firebase Realtime Database'); }
+            } catch (err) {
+                showToast('เชื่อมต่อฐานข้อมูลไม่ได้', '⚠️');
+            }
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(`คัดลอก "${text}" แล้ว`, '📋')).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showToast(`คัดลอก "${text}" แล้ว`, '📋'); } catch (e) {}
+                ta.remove();
+            }
+        }
+
+        function openEditModal(keyName) {
+            const val = cachedKeys[keyName];
+            if (!val) return;
+            editingKeyName = keyName;
+            document.getElementById('editModalKeyTitle').textContent = keyName;
+            document.getElementById('editKeyNote').value = val.note || '';
+            document.getElementById('editKeyMaxCount').value = val.maxCount || 0;
+            document.getElementById('editKeySpeed').checked = Boolean(val.isSpeedAllowed);
+            document.getElementById('editKeyAdmin').checked = Boolean(val.isAdmin);
+            if (val.expiresAt) {
+                const d = new Date(val.expiresAt);
+                const pad = n => String(n).padStart(2, '0');
+                document.getElementById('editKeyExpiry').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            } else {
+                document.getElementById('editKeyExpiry').value = '';
+            }
+            document.getElementById('editKeyModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editKeyModal').classList.add('hidden');
+            editingKeyName = '';
+        }
+
+        async function saveKeyEdits() {
+            if (!editingKeyName) return;
+            const note = document.getElementById('editKeyNote').value.trim();
+            const maxCount = parseInt(document.getElementById('editKeyMaxCount').value, 10) || 0;
+            const expInput = document.getElementById('editKeyExpiry').value;
+            const expiresAt = expInput ? new Date(expInput).toISOString() : null;
+            const isSpeedAllowed = document.getElementById('editKeySpeed').checked;
+            const isAdmin = document.getElementById('editKeyAdmin').checked;
+
+            if (isDemoMode) {
+                Object.assign(cachedKeys[editingKeyName], { note, maxCount, expiresAt, isSpeedAllowed, isAdmin });
+                closeEditModal();
+                renderKeysTable();
+                showToast('บันทึกการแก้ไขแล้ว (Demo)', '✅');
+                return;
+            }
+
+            await manageSystem('admin_update_key', editingKeyName, { note, maxCount, expiresAt, isSpeedAllowed, isAdmin });
+            closeEditModal();
         }
 
         async function loadDatabaseData() {
+            if (isDemoMode) {
+                renderKeysTable();
+                return;
+            }
             try {
                 const response = await fetch('/api/submit', {
                     method: 'POST',
@@ -268,93 +866,159 @@
                 });
                 const result = await response.json();
                 if (result.success) {
-                    let html = '';
-                    let activeCount = 0;
-                    Object.entries(result.keys || {}).forEach(([k, val]) => {
-                        const target = val.currentAttackTarget || '-';
-                        const msg = val.lastMessageSent ? (val.lastMessageSent.length > 15 ? val.lastMessageSent.substring(0,15)+'..' : val.lastMessageSent) : '-';
-                        const time = val.lastActiveTime || '-';
-                        const speedAllowed = val.isSpeedAllowed ? '🟢 อนุมัติแล้ว' : '❌ จำกัดสิทธิ์';
-                        
-                        let badge = '<span class="text-slate-600">💤 สแตนด์บาย</span>';
-                        if(val.isBlasting) { badge = '<span class="text-emerald-400 font-bold animate-pulse">🔥 ส่งข้อมูลความเร็วสูง</span>'; activeCount++; }
-                        else if(val.forceStopRequested) { badge = '<span class="text-rose-500 font-semibold">[🚫 ถูกระงับ]</span>'; }
-
-                        html += `<tr class="hover:bg-slate-900/40 border-b border-slate-900/60">
-                            <td class="py-2.5 px-1 text-amber-400 font-bold">${k}</td>
-                            <td class="py-2.5 px-1 text-blue-400">@${target}</td>
-                            <td class="py-2.5 px-1 text-slate-400">${msg}</td>
-                            <td class="py-2.5 px-1 text-slate-500">${time}</td>
-                            <td class="py-2.5 px-1">${speedAllowed}</td>
-                            <td class="py-2.5 px-1">${badge}</td>
-                            <td class="py-2.5 px-1 text-center space-x-1">
-                                <button onclick="manageSystem('admin_toggle_speed', '${k}')" class="bg-blue-950 border border-blue-900 text-blue-400 text-[9px] px-2 py-0.5 rounded cursor-pointer hover:bg-blue-900 transition-colors">สลับสิทธิ์โหมด</button>
-                                <button onclick="manageSystem('admin_force_stop', '${k}')" class="bg-rose-950 border border-rose-900 text-rose-400 text-[9px] px-2 py-0.5 rounded cursor-pointer hover:bg-rose-900 transition-colors">ระงับคีย์</button>
-                            </td>
-                        </tr>`;
-                    });
-                    document.getElementById('dashboardLiveBody').innerHTML = html || '<tr><td colspan="7" class="text-center py-4 text-slate-700">ไม่พบคีย์ข้อมูลสารบนในสารบบฐานข้อมูล</td></tr>';
-                    document.getElementById('statActiveKeys').innerText = `${activeCount} เซสชัน`;
-                    document.getElementById('statTotalBlasts').innerText = `${result.globalCounter || 0} คำขอ`;
-                    document.getElementById('statSystemStatus').innerHTML = result.isSystemShutdown ? '<span class="text-rose-500 font-bold">🛑 ระงับระบบภายนอกอยู่</span>' : '<span class="text-emerald-500">🟢 เปิดใช้งานระบบปกติ</span>';
+                    cachedKeys = result.keys || {};
+                    document.getElementById('statTotalBlasts').innerText = `${result.globalCounter || 0}`;
+                    document.getElementById('statSystemStatus').innerHTML = result.isSystemShutdown
+                        ? '<span class="text-rose-600 font-extrabold">🛑 ปิดอยู่</span>'
+                        : '<span class="text-emerald-600 font-extrabold">🟢 เปิดปกติ</span>';
+                    renderKeysTable();
                 }
             } catch (err) {}
         }
 
+        function renderKeysTable() {
+            const search = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
+            const filter = document.getElementById('adminFilterSelect').value;
+            const entries = Object.entries(cachedKeys || {});
+
+            let activeCount = 0;
+            entries.forEach(([, val]) => { if (val.isBlasting) activeCount++; });
+            document.getElementById('statTotalKeys').innerText = `${entries.length}`;
+            document.getElementById('statActiveKeys').innerText = `${activeCount}`;
+
+            let html = '';
+            entries.forEach(([k, val]) => {
+                const note = val.note || '-';
+                if (search && !k.toLowerCase().includes(search) && !note.toLowerCase().includes(search)) return;
+                if (filter === 'active' && !val.isBlasting) return;
+                if (filter === 'blocked' && !val.forceStopRequested) return;
+                if (filter === 'turbo' && !val.isSpeedAllowed) return;
+
+                const target = val.currentAttackTarget || '-';
+                const used = val.usedCount || 0;
+                const max = val.maxCount > 0 ? val.maxCount : '∞';
+                const expText = val.expiresAt ? new Date(val.expiresAt).toLocaleDateString('th-TH') : 'ไม่หมดอายุ';
+                const speedAllowed = val.isSpeedAllowed ? '🟢 เปิด' : '⚪ ปิด';
+
+                let badge = '<span class="text-slate-500">ปกติ</span>';
+                if (val.isBlasting) badge = '<span class="text-blue-700 font-bold animate-pulse">🔥 กำลังส่ง</span>';
+                else if (val.forceStopRequested) badge = '<span class="text-rose-600 font-bold">🚫 ถูกระงับ</span>';
+
+                const toggleStopBtn = val.forceStopRequested
+                    ? `<button type="button" onclick="manageSystem('admin_unblock_key', '${k}')" class="btn-wipe btn-wipe-emerald bg-white border border-emerald-600 text-emerald-700 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">ปลดล็อก</button>`
+                    : `<button type="button" onclick="manageSystem('admin_force_stop', '${k}')" class="btn-wipe btn-wipe-danger bg-white border border-rose-500 text-rose-600 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">ระงับ</button>`;
+
+                html += `<tr class="hover:bg-blue-100/60 border-b border-blue-100">
+                    <td class="py-2.5 px-2 font-bold text-blue-900">
+                        <div class="flex items-center gap-1">
+                            <span>${k}</span>
+                            ${val.isAdmin ? '<span class="text-[9px] bg-blue-700 text-white px-1.5 rounded">ADMIN</span>' : ''}
+                            <button type="button" onclick="copyText('${k}')" title="คัดลอก" class="text-blue-500 hover:text-blue-800 cursor-pointer">📋</button>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-2 text-slate-600">${note}</td>
+                    <td class="py-2.5 px-2 text-blue-800 font-bold">${used} / ${max}</td>
+                    <td class="py-2.5 px-2 text-slate-500">${expText}</td>
+                    <td class="py-2.5 px-2 text-blue-600">@${target}</td>
+                    <td class="py-2.5 px-2">${speedAllowed}</td>
+                    <td class="py-2.5 px-2">${badge}</td>
+                    <td class="py-2.5 px-2 text-center">
+                        <div class="flex flex-wrap justify-center gap-1">
+                            <button type="button" onclick="openEditModal('${k}')" class="btn-wipe bg-white border border-blue-600 text-blue-700 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">แก้ไข</button>
+                            <button type="button" onclick="manageSystem('admin_toggle_speed', '${k}')" class="btn-wipe bg-white border border-sky-600 text-sky-700 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">เทอร์โบ</button>
+                            ${toggleStopBtn}
+                            <button type="button" onclick="manageSystem('admin_reset_key', '${k}')" class="btn-wipe bg-white border border-slate-400 text-slate-700 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">รีเซ็ต</button>
+                            <button type="button" onclick="manageSystem('admin_delete_key', '${k}')" class="btn-wipe btn-wipe-danger bg-white border border-rose-600 text-rose-700 text-[10px] px-2 py-0.5 rounded-lg font-bold cursor-pointer">ลบ</button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('dashboardLiveBody').innerHTML = html || '<tr><td colspan="8" class="text-center py-4 text-blue-400">ไม่พบข้อมูลคีย์</td></tr>';
+        }
+
         async function startSending() {
-            const key = document.getElementById('accessKey').value.trim();
             const username = document.getElementById('username').value.trim();
             const message = document.getElementById('message').value.trim();
-            const count = parseInt(document.getElementById('count').value);
-            const delayVal = parseFloat(document.getElementById('delay').value) * 1000;
+            const count = parseInt(document.getElementById('count').value, 10) || 1;
+            const delayVal = (parseFloat(document.getElementById('delay').value) || 1.0) * 1000;
 
-            if (!key || !username || !message) { alert('โปรดกรอกรายละเอียดข้อมูลพารามิเตอร์ให้ครบถ้วน'); return; }
+            if (!activeKey) {
+                showToast('กรุณายืนยันคีย์ก่อนใช้งาน', '🔒');
+                logoutKey();
+                return;
+            }
+            if (!username || !message) {
+                showToast('กรุณากรอกชื่อบัญชีปลายทางและข้อความให้ครบ', '⚠️');
+                return;
+            }
 
-            localStorage.setItem('ngl_saved_username', username);
-            localStorage.setItem('ngl_saved_key', key);
+            try { localStorage.setItem('ngl_saved_username', username); } catch (e) {}
 
-            isRunning = true; shouldStop = false;
+            isRunning = true;
+            shouldStop = false;
             document.getElementById('startBtn').classList.add('hidden');
             document.getElementById('stopBtn').classList.remove('hidden');
             document.getElementById('statusSection').classList.remove('hidden');
             document.getElementById('logBox').innerHTML = '';
 
-            let successCount = 0; let currentIndex = 0;
+            let successCount = 0;
+            let currentIndex = 0;
             const myMachineId = 'MCH_' + Math.random().toString(36).substring(2, 10).toUpperCase();
-            
-            // ขยายโครงข่ายขนานสตรีมฝั่งไคลเอนต์ (หากเป็นโหมดความเร็วสูง ปรับ Concurrency เพิ่มทันที)
             const CONCURRENCY_LIMIT = speedMode === 'cyber' ? 40 : 1;
 
             async function sendWorker() {
                 while (currentIndex < count && !shouldStop) {
                     const taskIndex = currentIndex++;
-                    if(taskIndex >= count) break;
-                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count} คำขอ`;
+                    if (taskIndex >= count) break;
+                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count}`;
+
+                    if (isDemoMode) {
+                        successCount += (speedMode === 'cyber' ? 15 : 1);
+                        addLog(`✅ [Demo] ส่งสำเร็จ (${successCount})`);
+                        await new Promise(r => setTimeout(r, 250));
+                        continue;
+                    }
 
                     try {
                         const response = await fetch('/api/submit', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ 
-                                key: key, username: username, question: message, deviceId: myMachineId,
-                                requestedMode: speedMode, isFirstPacket: (taskIndex === 0)
+                            body: JSON.stringify({
+                                key: activeKey,
+                                username: username,
+                                question: message,
+                                deviceId: myMachineId,
+                                requestedMode: speedMode,
+                                isFirstPacket: (taskIndex === 0)
                             })
                         });
                         const result = await response.json();
 
-                        if (result.isSystemOffline) { addLog(`🚨 ระงับระบบ: ฝ่ายดูแลระบบเปิดใช้งานมาตรการรักษาความปลอดภัยเกตเวย์`); shouldStop = true; break; }
-                        if (result.forceStopped) { addLog(`🚨 ถูกระงับ: บัญชีคีย์การใช้งานนี้ถูกสั่งยุติกระบวนการชั่วคราวโดยแอดมิน`); shouldStop = true; break; }
+                        if (result.isSystemOffline) {
+                            addLog('🚨 ระบบปิดปรับปรุงชั่วคราว');
+                            shouldStop = true;
+                            break;
+                        }
+                        if (result.forceStopped) {
+                            addLog('🚨 คีย์นี้ถูกระงับโดยแอดมิน');
+                            shouldStop = true;
+                            break;
+                        }
 
                         if (response.ok && result.success) {
-                            // โหมดความเร็วสูงจะนับจำนวนความคืบหน้าแบบทวีคูณตามการ Burst
                             const increment = speedMode === 'cyber' ? 15 : 1;
                             successCount += increment;
-                            addLog(`🚀 [Success] ส่งคำขอสำเร็จและตอบสนองผ่านเครือข่ายขนานแล้ว [${successCount} ดอก]`);
+                            addLog(`✅ ส่งสำเร็จ (${successCount})`);
                         } else {
-                            addLog(`❌ [Failed] ช่องสัญญาณขัดข้อง: ${result.error || 'NGL Server Rejected'}`);
-                            if(response.status === 403) { shouldStop = true; break; }
+                            addLog(`❌ ส่งไม่สำเร็จ: ${result.error || 'ถูกปฏิเสธ'}`);
+                            if (response.status === 403) {
+                                shouldStop = true;
+                                break;
+                            }
                         }
-                    } catch (error) { addLog(`⚠️ [Warning] ตรวจพบข้อมูลสูญหายชั่วคราว ดำเนินการกระจายทราฟฟิกข้ามเครือข่ายอัตโนมัติ...`); }
+                    } catch (error) {
+                        addLog('⚠️ การเชื่อมต่อขัดข้อง กำลังลองใหม่...');
+                    }
 
                     if (CONCURRENCY_LIMIT === 1 && delayVal > 0 && !shouldStop) {
                         await new Promise(r => setTimeout(r, delayVal));
@@ -363,25 +1027,33 @@
             }
 
             const workers = [];
-            for (let i = 0; i < CONCURRENCY_LIMIT; i++) { if (currentIndex < count) workers.push(sendWorker()); }
+            for (let i = 0; i < CONCURRENCY_LIMIT; i++) {
+                if (currentIndex < count) workers.push(sendWorker());
+            }
             await Promise.all(workers);
 
-            await fetch('/api/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'client_finish', key: key })
-            }).catch(() => {});
+            if (!isDemoMode) {
+                await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'client_finish', key: activeKey })
+                }).catch(() => {});
+            }
 
             isRunning = false;
             document.getElementById('startBtn').classList.remove('hidden');
             document.getElementById('stopBtn').classList.add('hidden');
-            addLog(`--- 🏁 สิ้นสุดการดำเนินการส่งคำขอพารามิเตอร์ทั้งหมดเสร็จสิ้น ---`);
+            addLog('--- เสร็จสิ้นการทำงาน ---');
         }
 
-        function stopSending() { shouldStop = true; }
+        function stopSending() {
+            shouldStop = true;
+            showToast('กำลังหยุดการทำงาน', '🛑');
+        }
+
         function addLog(text) {
             const logBox = document.getElementById('logBox');
-            logBox.innerHTML += `<div class="text-slate-400">[${new Date().toLocaleTimeString()}] ${text}</div>`;
+            logBox.innerHTML += `<div class="text-blue-900">[${new Date().toLocaleTimeString()}] ${text}</div>`;
             logBox.scrollTop = logBox.scrollHeight;
         }
     </script>
