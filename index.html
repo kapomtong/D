@@ -5,30 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>3007X on top</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --mx: 50%;
+            --my: 20%;
+        }
+
         body {
             font-family: 'Prompt', 'Inter', sans-serif;
-            background: radial-gradient(circle at 15% 10%, #1e40af 0%, #091d66 42%, #030c33 100%);
+            background-color: #020b2e;
+            background-image:
+                radial-gradient(600px circle at var(--mx) var(--my), rgba(37, 99, 235, 0.35), transparent 60%),
+                radial-gradient(circle at 15% 10%, #1e40af 0%, #071952 45%, #020b2e 100%);
             min-height: 100vh;
             overflow-x: hidden;
         }
 
+        /* Animated Floating Blue Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(55px);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+        .orb-1 { width: 320px; height: 320px; background: rgba(37, 99, 235, 0.32); top: -80px; left: -60px; }
+        .orb-2 { width: 280px; height: 280px; background: rgba(56, 189, 248, 0.22); bottom: -60px; right: -40px; animation-delay: -5s; }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(35px, 25px) scale(1.12); }
+        }
+
         .bg-grid-blue {
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
             background-size: 32px 32px;
         }
 
+        /* Crisp White Card with Deep Blue Halo */
         .card-blue-white {
-            background: #ffffff;
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.98);
             border: 2px solid #bfdbfe;
             box-shadow:
-                0 22px 50px -12px rgba(2, 12, 54, 0.75),
-                0 0 0 6px rgba(37, 99, 235, 0.22);
+                0 25px 60px -12px rgba(2, 11, 46, 0.8),
+                0 0 0 6px rgba(37, 99, 235, 0.2);
+            animation: cardPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes cardPopIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Sliding Liquid Pill Mode Switch */
+        .mode-track {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 1rem;
+            padding: 4px;
+        }
+        .mode-slider {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, #0a2e9c 0%, #2563eb 100%);
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+            z-index: 1;
+        }
+        .mode-track.is-cyber .mode-slider {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #02134d 0%, #1d4ed8 55%, #0ea5e9 100%);
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.45);
+        }
+        .mode-btn-label {
+            position: relative;
+            z-index: 2;
+            transition: color 0.25s ease;
         }
 
         /* Button 1: 3D Tactile Push + Diagonal Shimmer + Ripple */
@@ -84,25 +150,22 @@
             75% { transform: translateX(3px) rotate(0.5deg); }
         }
 
-        /* Button 3: Mode Switch Pill */
-        .btn-mode {
-            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        /* Button 3: Quick Count Presets with Spring Pop */
+        .btn-preset {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .btn-mode:hover:not(.active-mode-normal):not(.active-mode-cyber) {
-            transform: translateY(-1px);
-            background-color: #dbeafe;
-            color: #0a2e9c;
-        }
-        .btn-mode:active { transform: scale(0.96); }
-        .active-mode-normal {
-            background: linear-gradient(135deg, #0a2e9c, #2563eb);
+        .btn-preset:hover {
+            transform: translateY(-2px) scale(1.04);
+            background: #1d4ed8;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+            border-color: #1d4ed8;
         }
-        .active-mode-cyber {
-            background: linear-gradient(135deg, #02134d, #1d4ed8, #38bdf8);
+        .btn-preset:active { transform: scale(0.94); }
+        .btn-preset.preset-active {
+            background: #0a2e9c;
             color: #ffffff;
-            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.45);
+            border-color: #0a2e9c;
+            box-shadow: 0 3px 10px rgba(10, 46, 156, 0.35);
         }
 
         /* Button 4: Dice Spin */
@@ -146,6 +209,26 @@
         .btn-wipe-emerald::after { background: #059669; }
         .btn-wipe-emerald:hover { border-color: #059669; }
 
+        /* Animated Progress Bar Stripes */
+        .progress-striped {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 20px 20px;
+            animation: moveStripes 0.9s linear infinite;
+        }
+        @keyframes moveStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 0; }
+        }
+
         /* Ripple */
         .ripple-circle {
             position: absolute;
@@ -167,6 +250,10 @@
 </head>
 <body class="bg-grid-blue min-h-screen flex flex-col items-center justify-start p-4 sm:p-6 text-slate-800">
 
+    <!-- Ambient Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
     <!-- Toast Notification -->
     <div id="toastBox" class="fixed top-5 right-5 z-50 hidden max-w-xs bg-white border-2 border-blue-600 text-blue-950 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-semibold">
         <span id="toastIcon" class="text-lg">💬</span>
@@ -186,8 +273,8 @@
     </div>
 
     <!-- KEY LOGIN GATE -->
-    <div id="keyGateScreen" class="card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-8 transition-all">
-        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-6 text-center text-white mb-6 shadow-md">
+    <div id="keyGateScreen" class="card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-8">
+        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-6 text-center text-white mb-6 shadow-md relative overflow-hidden">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-blue-900 text-[11px] font-bold tracking-wide mb-2.5 shadow-sm">
                 <span>🔐</span>
                 <span>ยืนยันสิทธิ์เข้าใช้งาน</span>
@@ -201,8 +288,13 @@
         <form onsubmit="event.preventDefault(); verifyAccessKey();" class="space-y-4">
             <div>
                 <label for="gateKeyInput" class="block text-xs font-bold text-blue-950 mb-1.5">คีย์เข้าใช้งาน</label>
-                <input type="text" id="gateKeyInput" placeholder="กรอกคีย์ของคุณ..." autocomplete="off"
-                    class="w-full px-4 py-3 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-950 placeholder-blue-300 font-mono text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+                <div class="flex items-center rounded-xl border-2 border-blue-200 bg-blue-50/50 overflow-hidden focus-within:border-blue-600 focus-within:bg-white transition-all">
+                    <input type="text" id="gateKeyInput" placeholder="กรอกคีย์ของคุณ..." autocomplete="off"
+                        class="w-full px-4 py-3 bg-transparent text-blue-950 placeholder-blue-300 font-mono text-sm focus:outline-none">
+                    <button type="button" onclick="pasteTo('gateKeyInput')" class="px-3 py-3 text-[11px] font-bold text-blue-700 hover:bg-blue-100 cursor-pointer transition-colors">
+                        วาง
+                    </button>
+                </div>
             </div>
 
             <div id="gateErrorBox" class="hidden bg-rose-50 border border-rose-300 text-rose-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl"></div>
@@ -222,11 +314,14 @@
     </div>
 
     <!-- MAIN APP -->
-    <div id="mainAppWidget" class="hidden card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-3 transition-all">
+    <div id="mainAppWidget" class="hidden card-blue-white rounded-3xl p-6 sm:p-7 w-full max-w-md mt-2">
         <!-- Top Status Bar -->
-        <div class="flex items-center justify-between gap-2 mb-3 text-xs">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 font-semibold">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-900 font-semibold">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
                 <span>คีย์: <span id="activeKeyBadge" class="font-mono font-bold">-</span></span>
             </div>
             <div class="flex items-center gap-1.5">
@@ -241,8 +336,14 @@
             </div>
         </div>
 
+        <!-- Key Quota & Expiry Info Strip -->
+        <div id="keyMetaStrip" class="flex items-center justify-between gap-2 px-3.5 py-2 mb-4 rounded-xl bg-blue-50/80 border border-blue-200 text-[11px] text-blue-900 font-medium">
+            <span>โควตา: <strong id="keyQuotaText" class="font-mono text-blue-700">ไม่จำกัด</strong></span>
+            <span>หมดอายุ: <strong id="keyExpiryText" class="text-blue-700">ไม่มีกำหนด</strong></span>
+        </div>
+
         <!-- Header Banner -->
-        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-5 text-center text-white mb-6 shadow-md">
+        <div class="bg-gradient-to-br from-[#061c63] via-[#0d35a8] to-[#1d4ed8] rounded-2xl p-5 text-center text-white mb-5 shadow-md">
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow">
                 3007X <span class="text-sky-200">on top</span>
             </h1>
@@ -250,56 +351,85 @@
         </div>
 
         <div class="space-y-4">
-            <!-- Mode Switch -->
+            <!-- Sliding Mode Switch -->
             <div>
-                <label class="block text-xs font-bold text-blue-950 mb-2">โหมดความเร็ว</label>
-                <div class="grid grid-cols-2 gap-2 bg-blue-50 p-1.5 rounded-2xl border-2 border-blue-200 text-xs">
+                <div class="flex justify-between items-center mb-2">
+                    <label class="text-xs font-bold text-blue-950">โหมดความเร็ว</label>
+                    <span id="turboLockNote" class="hidden text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">🔒 คีย์นี้ไม่มีสิทธิ์เทอร์โบ</span>
+                </div>
+                <div id="modeTrack" class="mode-track text-xs">
+                    <div class="mode-slider"></div>
                     <button id="modeNormalBtn" type="button" onclick="switchSpeedMode('normal')"
-                        class="btn-mode active-mode-normal py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer">
+                        class="mode-btn-label py-2.5 px-2 text-center font-bold text-white cursor-pointer">
                         โหมดปกติ
                     </button>
                     <button id="modeCyberBtn" type="button" onclick="switchSpeedMode('cyber')"
-                        class="btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer">
+                        class="mode-btn-label py-2.5 px-2 text-center font-bold text-blue-800 cursor-pointer">
                         ⚡ เทอร์โบ (×1000)
                     </button>
                 </div>
             </div>
 
-            <!-- Target Profile -->
+            <!-- Target Profile with Paste & Clear -->
             <div>
                 <label for="username" class="block text-xs font-bold text-blue-950 mb-1.5">ชื่อบัญชีปลายทาง</label>
                 <div class="flex items-center rounded-xl border-2 border-blue-200 bg-blue-50/50 overflow-hidden focus-within:border-blue-600 focus-within:bg-white transition-all">
-                    <span class="bg-blue-700 px-3 py-2.5 text-xs font-mono font-bold text-white select-none">ngl.link/</span>
-                    <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้..." oninput="checkSecretMenu(this.value)"
+                    <span class="bg-blue-700 px-3 py-2.5 text-xs font-mono font-bold text-white select-none shrink-0">ngl.link/</span>
+                    <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้ หรือวางลิงก์เต็มได้เลย..."
+                        oninput="checkSecretMenu(this.value)" onblur="normalizeUsernameInput()"
                         class="w-full px-3 py-2.5 bg-transparent text-blue-950 font-semibold text-sm focus:outline-none placeholder-blue-300">
+                    <button type="button" onclick="pasteTo('username', true)" title="วางจากคลิปบอร์ด" class="px-2 py-2.5 text-[11px] font-bold text-blue-600 hover:bg-blue-100 cursor-pointer shrink-0">วาง</button>
+                    <button type="button" onclick="clearField('username')" title="ล้างข้อความ" class="px-2.5 py-2.5 text-xs font-bold text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer shrink-0">✕</button>
                 </div>
             </div>
 
-            <!-- Message -->
+            <!-- Message + Random + Save Template -->
             <div>
-                <div class="flex justify-between items-center mb-1.5">
+                <div class="flex flex-wrap justify-between items-center gap-1.5 mb-1.5">
                     <label for="message" class="text-xs font-bold text-blue-950">ข้อความที่จะส่ง</label>
-                    <button type="button" onclick="randomMessage()"
-                        class="btn-dice inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
-                        <span class="dice-icon">🎲</span>
-                        <span>สุ่มข้อความ</span>
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="saveCurrentTemplate()"
+                            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 hover:bg-blue-600 text-blue-700 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
+                            <span>💾</span>
+                            <span>บันทึก</span>
+                        </button>
+                        <button type="button" onclick="randomMessage()"
+                            class="btn-dice inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-100 hover:bg-blue-600 text-blue-800 hover:text-white text-[11px] font-bold transition-colors cursor-pointer">
+                            <span class="dice-icon">🎲</span>
+                            <span>สุ่มข้อความ</span>
+                        </button>
+                    </div>
                 </div>
-                <textarea id="message" rows="2" placeholder="พิมพ์ข้อความ..."
-                    class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-950 placeholder-blue-300 text-sm focus:outline-none focus:border-blue-600 focus:bg-white resize-none transition-all"></textarea>
+                <div class="relative">
+                    <textarea id="message" rows="2" placeholder="พิมพ์ข้อความ..."
+                        class="w-full px-4 py-2.5 pr-9 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-950 placeholder-blue-300 text-sm focus:outline-none focus:border-blue-600 focus:bg-white resize-none transition-all"></textarea>
+                    <button type="button" onclick="clearField('message')" title="ล้างข้อความ"
+                        class="absolute top-2 right-2.5 text-xs font-bold text-slate-400 hover:text-rose-600 cursor-pointer">✕</button>
+                </div>
+                <!-- Saved Quick Templates Chips -->
+                <div id="savedTemplatesWrap" class="hidden mt-2 flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Count & Delay -->
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <div>
-                    <label for="count" class="block text-xs font-bold text-blue-950 mb-1.5">จำนวนรอบ</label>
-                    <input type="number" id="count" value="100" min="1"
-                        class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+            <!-- Count & Delay + Quick Presets -->
+            <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <label for="count" class="block text-xs font-bold text-blue-950 mb-1.5">จำนวนรอบ</label>
+                        <input type="number" id="count" value="100" min="1" oninput="syncPresetHighlight()"
+                            class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+                    </div>
+                    <div id="delayZone" class="transition-opacity duration-200">
+                        <label for="delay" class="block text-xs font-bold text-blue-950 mb-1.5">หน่วงเวลา (วินาที)</label>
+                        <input type="number" id="delay" value="1.0" min="0.1" step="0.1"
+                            class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+                    </div>
                 </div>
-                <div id="delayZone" class="transition-opacity duration-200">
-                    <label for="delay" class="block text-xs font-bold text-blue-950 mb-1.5">หน่วงเวลา (วินาที)</label>
-                    <input type="number" id="delay" value="1.0" min="0.1" step="0.1"
-                        class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
+                <!-- Quick Count Presets -->
+                <div class="grid grid-cols-4 gap-2 text-[11px]">
+                    <button type="button" onclick="setCountPreset(10)" data-preset="10" class="btn-preset py-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-bold cursor-pointer">10 รอบ</button>
+                    <button type="button" onclick="setCountPreset(50)" data-preset="50" class="btn-preset py-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-bold cursor-pointer">50 รอบ</button>
+                    <button type="button" onclick="setCountPreset(100)" data-preset="100" class="btn-preset preset-active py-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-bold cursor-pointer">100 รอบ</button>
+                    <button type="button" onclick="setCountPreset(500)" data-preset="500" class="btn-preset py-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-bold cursor-pointer">500 รอบ</button>
                 </div>
             </div>
 
@@ -316,18 +446,31 @@
             </div>
         </div>
 
-        <!-- Status & Log Section -->
+        <!-- Status, Animated Progress Bar & Log Section -->
         <div id="statusSection" class="hidden mt-6 pt-4 border-t-2 border-blue-100 space-y-2.5">
-            <div class="flex justify-between items-center bg-blue-900 text-white p-3 rounded-xl text-xs shadow-sm">
-                <span class="font-medium text-blue-100">ความคืบหน้า:</span>
-                <span id="progressText" class="font-extrabold text-white font-mono text-sm">0 / 0</span>
+            <div class="bg-blue-900 text-white p-3.5 rounded-2xl text-xs shadow-sm space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="font-medium text-blue-100">ความคืบหน้า:</span>
+                    <div class="flex items-center gap-2">
+                        <span id="progressPercent" class="px-2 py-0.5 rounded-full bg-white/15 text-sky-200 font-mono text-[10px] font-bold">0%</span>
+                        <span id="progressText" class="font-extrabold text-white font-mono text-sm">0 / 0</span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-blue-950 rounded-full overflow-hidden border border-blue-700">
+                    <div id="progressBarFill" class="h-full w-0 bg-gradient-to-r from-sky-400 to-blue-400 progress-striped rounded-full transition-all duration-200"></div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center px-1">
+                <span class="text-[11px] font-bold text-blue-900">ประวัติการทำงาน</span>
+                <button type="button" onclick="clearLogs()" class="text-[11px] font-bold text-blue-600 hover:text-rose-600 cursor-pointer">ล้าง Log</button>
             </div>
             <div id="logBox" class="bg-blue-50 rounded-xl p-3 text-[11px] max-h-32 overflow-y-auto text-blue-900 space-y-1 border-2 border-blue-200 font-mono"></div>
         </div>
     </div>
 
     <!-- FULL ADMIN PANEL -->
-    <div id="developerPanel" class="hidden mt-6 bg-white border-2 border-blue-300 rounded-3xl p-6 w-full max-w-5xl shadow-2xl text-xs mb-10">
+    <div id="developerPanel" class="hidden relative z-10 mt-6 bg-white border-2 border-blue-300 rounded-3xl p-6 w-full max-w-5xl shadow-2xl text-xs mb-10">
         <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-blue-100 pb-3 mb-4">
             <div class="flex items-center gap-2">
                 <h2 class="font-extrabold text-base text-blue-950">3007X on top — ระบบจัดการแอดมิน</h2>
@@ -510,9 +653,11 @@
         let toastTimer = null;
         let activeKey = '';
         let isCurrentUserAdmin = false;
+        let isCurrentUserTurboAllowed = true;
         let isDemoMode = false;
         let cachedKeys = {};
         let editingKeyName = '';
+        let savedTemplates = [];
 
         const sampleMessages = [
             "ทักทายครับ วันนี้เป็นไงบ้าง",
@@ -520,6 +665,14 @@
             "แวะมาทักเฉยๆ ครับ",
             "ทดสอบระบบส่งข้อความ"
         ];
+
+        // Interactive Mouse Spotlight on Blue Background
+        document.addEventListener('mousemove', (e) => {
+            const x = ((e.clientX / window.innerWidth) * 100).toFixed(1) + '%';
+            const y = ((e.clientY / window.innerHeight) * 100).toFixed(1) + '%';
+            document.documentElement.style.setProperty('--mx', x);
+            document.documentElement.style.setProperty('--my', y);
+        });
 
         function showToast(msg, icon = '💬') {
             const box = document.getElementById('toastBox');
@@ -550,7 +703,126 @@
             setTimeout(() => circle.remove(), 600);
         }
 
+        function parseTargetUsername(raw) {
+            if (!raw) return '';
+            let val = raw.trim();
+            val = val.replace(/^@+/, '');
+            val = val.replace(/^https?:\/\//i, '');
+            val = val.replace(/^www\./i, '');
+            if (val.toLowerCase().startsWith('ngl.link/')) {
+                return val.slice('ngl.link/'.length).split(/[/?#\s]/)[0].trim();
+            }
+            return val.split(/[/?#\s]/)[0].trim();
+        }
+
+        function normalizeUsernameInput() {
+            const el = document.getElementById('username');
+            if (!el) return;
+            const cleaned = parseTargetUsername(el.value);
+            if (cleaned !== el.value) {
+                el.value = cleaned;
+                checkSecretMenu(cleaned);
+            }
+        }
+
+        async function pasteTo(fieldId, isUsername = false) {
+            const el = document.getElementById(fieldId);
+            if (!el) return;
+            try {
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    const text = await navigator.clipboard.readText();
+                    el.value = isUsername ? parseTargetUsername(text) : text.trim();
+                    if (isUsername) checkSecretMenu(el.value);
+                    showToast('วางข้อมูลแล้ว', '📋');
+                    return;
+                }
+            } catch (e) {}
+            el.focus();
+            showToast('กด Ctrl+V เพื่อวางได้เลย', 'ℹ️');
+        }
+
+        function clearField(fieldId) {
+            const el = document.getElementById(fieldId);
+            if (!el) return;
+            el.value = '';
+            if (fieldId === 'username') checkSecretMenu('');
+            el.focus();
+        }
+
+        function setCountPreset(val) {
+            const el = document.getElementById('count');
+            if (el) el.value = val;
+            syncPresetHighlight();
+        }
+
+        function syncPresetHighlight() {
+            const cur = parseInt(document.getElementById('count').value, 10);
+            document.querySelectorAll('[data-preset]').forEach(btn => {
+                const p = parseInt(btn.getAttribute('data-preset'), 10);
+                if (p === cur) btn.classList.add('preset-active');
+                else btn.classList.remove('preset-active');
+            });
+        }
+
+        function loadSavedTemplates() {
+            try {
+                const raw = localStorage.getItem('ngl_saved_templates');
+                savedTemplates = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(savedTemplates)) savedTemplates = [];
+            } catch (e) { savedTemplates = []; }
+            renderSavedTemplates();
+        }
+
+        function saveCurrentTemplate() {
+            const txt = (document.getElementById('message').value || '').trim();
+            if (!txt) {
+                showToast('พิมพ์ข้อความก่อนบันทึก', '⚠️');
+                return;
+            }
+            if (!savedTemplates.includes(txt)) {
+                savedTemplates.unshift(txt);
+                if (savedTemplates.length > 6) savedTemplates.pop();
+                try { localStorage.setItem('ngl_saved_templates', JSON.stringify(savedTemplates)); } catch (e) {}
+                renderSavedTemplates();
+                showToast('บันทึกข้อความที่ใช้บ่อยแล้ว', '💾');
+            } else {
+                showToast('มีข้อความนี้อยู่แล้ว', 'ℹ️');
+            }
+        }
+
+        function removeTemplate(idx, event) {
+            event.stopPropagation();
+            savedTemplates.splice(idx, 1);
+            try { localStorage.setItem('ngl_saved_templates', JSON.stringify(savedTemplates)); } catch (e) {}
+            renderSavedTemplates();
+        }
+
+        function renderSavedTemplates() {
+            const wrap = document.getElementById('savedTemplatesWrap');
+            if (!wrap) return;
+            if (!savedTemplates.length) {
+                wrap.classList.add('hidden');
+                wrap.innerHTML = '';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            wrap.innerHTML = savedTemplates.map((txt, idx) => {
+                const short = txt.length > 18 ? txt.slice(0, 18) + '…' : txt;
+                return `<div onclick="applyTemplate(${idx})" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 hover:bg-blue-600 hover:text-white text-blue-900 text-[11px] font-medium cursor-pointer transition-colors">
+                    <span>${short.replace(/</g, '&lt;')}</span>
+                    <button type="button" onclick="removeTemplate(${idx}, event)" class="text-slate-400 hover:text-rose-300 font-bold ml-0.5 cursor-pointer">×</button>
+                </div>`;
+            }).join('');
+        }
+
+        function applyTemplate(idx) {
+            if (savedTemplates[idx] !== undefined) {
+                document.getElementById('message').value = savedTemplates[idx];
+            }
+        }
+
         window.onload = async function() {
+            loadSavedTemplates();
             let savedUser = '';
             let savedKey = '';
             try {
@@ -594,7 +866,13 @@
                 }
 
                 if (response.ok && result.success) {
-                    unlockAppWithKey(key, Boolean(result.isAdmin), false);
+                    unlockAppWithKey(key, {
+                        isAdmin: Boolean(result.isAdmin),
+                        isSpeedAllowed: Boolean(result.isSpeedAllowed),
+                        maxCount: Number(result.maxCount || 0),
+                        usedCount: Number(result.usedCount || 0),
+                        expiresAt: result.expiresAt || null
+                    }, false);
                 } else {
                     if (!silent) {
                         errBox.textContent = result.error || 'คีย์ไม่ถูกต้อง';
@@ -616,27 +894,45 @@
                 'VIP-001': { note: 'ลูกค้าตัวอย่าง', usedCount: 25, maxCount: 500, isSpeedAllowed: true, isAdmin: false, isBlasting: false, forceStopRequested: false, currentAttackTarget: 'user_test' },
                 'TEST-002': { note: 'ทดลองใช้', usedCount: 10, maxCount: 100, isSpeedAllowed: false, isAdmin: false, isBlasting: false, forceStopRequested: true, currentAttackTarget: '-' }
             };
-            unlockAppWithKey(key, true, true);
+            unlockAppWithKey(key, {
+                isAdmin: true,
+                isSpeedAllowed: true,
+                maxCount: 500,
+                usedCount: 25,
+                expiresAt: new Date(Date.now() + 7 * 86400000).toISOString()
+            }, true);
             showToast('เปิดโหมดตัวอย่างแล้ว (ข้อมูลจำลอง)', 'ℹ️');
         }
 
-        function unlockAppWithKey(key, isAdmin, demo) {
+        function unlockAppWithKey(key, info, demo) {
             activeKey = key;
-            isCurrentUserAdmin = isAdmin;
+            isCurrentUserAdmin = info.isAdmin;
+            isCurrentUserTurboAllowed = info.isSpeedAllowed;
             isDemoMode = demo;
 
             try { localStorage.setItem('ngl_saved_key', key); } catch (e) {}
 
             document.getElementById('activeKeyBadge').textContent = key;
+            document.getElementById('keyQuotaText').textContent = info.maxCount > 0 ? `${info.usedCount} / ${info.maxCount}` : 'ไม่จำกัด';
+            document.getElementById('keyExpiryText').textContent = info.expiresAt ? new Date(info.expiresAt).toLocaleDateString('th-TH') : 'ไม่มีกำหนด';
+
+            const lockNote = document.getElementById('turboLockNote');
+            const cyberBtn = document.getElementById('modeCyberBtn');
+            if (!isCurrentUserTurboAllowed) {
+                lockNote.classList.remove('hidden');
+                cyberBtn.textContent = '🔒 เทอร์โบ (×1000)';
+                switchSpeedMode('normal');
+            } else {
+                lockNote.classList.add('hidden');
+                cyberBtn.textContent = '⚡ เทอร์โบ (×1000)';
+            }
+
             document.getElementById('keyGateScreen').classList.add('hidden');
             document.getElementById('mainAppWidget').classList.remove('hidden');
 
             const adminBtn = document.getElementById('toggleAdminBtn');
-            if (isAdmin) {
-                adminBtn.classList.remove('hidden');
-            } else {
-                adminBtn.classList.add('hidden');
-            }
+            if (isCurrentUserAdmin) adminBtn.classList.remove('hidden');
+            else adminBtn.classList.add('hidden');
 
             if (document.getElementById('username').value.trim() === 'mnn') {
                 checkSecretMenu('mnn');
@@ -693,18 +989,25 @@
         }
 
         function switchSpeedMode(mode) {
+            if (mode === 'cyber' && !isCurrentUserTurboAllowed) {
+                showToast('คีย์นี้ยังไม่มีสิทธิ์ใช้โหมดเทอร์โบ', '🔒');
+                return;
+            }
             speedMode = mode;
+            const track = document.getElementById('modeTrack');
             const normalBtn = document.getElementById('modeNormalBtn');
             const cyberBtn = document.getElementById('modeCyberBtn');
             const delayZone = document.getElementById('delayZone');
 
             if (mode === 'cyber') {
-                cyberBtn.className = "btn-mode active-mode-cyber py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer";
-                normalBtn.className = "btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer";
+                track.classList.add('is-cyber');
+                cyberBtn.classList.replace('text-blue-800', 'text-white');
+                normalBtn.classList.replace('text-white', 'text-blue-800');
                 delayZone.style.opacity = "0.25";
             } else {
-                normalBtn.className = "btn-mode active-mode-normal py-2.5 px-2 rounded-xl text-center font-bold cursor-pointer";
-                cyberBtn.className = "btn-mode py-2.5 px-2 rounded-xl text-center font-bold text-blue-800 cursor-pointer";
+                track.classList.remove('is-cyber');
+                normalBtn.classList.replace('text-blue-800', 'text-white');
+                cyberBtn.classList.replace('text-white', 'text-blue-800');
                 delayZone.style.opacity = "1";
             }
         }
@@ -936,7 +1239,19 @@
             document.getElementById('dashboardLiveBody').innerHTML = html || '<tr><td colspan="8" class="text-center py-4 text-blue-400">ไม่พบข้อมูลคีย์</td></tr>';
         }
 
+        function updateProgressUI(done, total) {
+            const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+            document.getElementById('progressText').innerText = `${done} / ${total}`;
+            document.getElementById('progressPercent').innerText = `${pct}%`;
+            document.getElementById('progressBarFill').style.width = `${pct}%`;
+        }
+
+        function clearLogs() {
+            document.getElementById('logBox').innerHTML = '';
+        }
+
         async function startSending() {
+            normalizeUsernameInput();
             const username = document.getElementById('username').value.trim();
             const message = document.getElementById('message').value.trim();
             const count = parseInt(document.getElementById('count').value, 10) || 1;
@@ -960,6 +1275,7 @@
             document.getElementById('stopBtn').classList.remove('hidden');
             document.getElementById('statusSection').classList.remove('hidden');
             document.getElementById('logBox').innerHTML = '';
+            updateProgressUI(0, count);
 
             let successCount = 0;
             let currentIndex = 0;
@@ -970,12 +1286,12 @@
                 while (currentIndex < count && !shouldStop) {
                     const taskIndex = currentIndex++;
                     if (taskIndex >= count) break;
-                    document.getElementById('progressText').innerText = `${taskIndex + 1} / ${count}`;
+                    updateProgressUI(taskIndex + 1, count);
 
                     if (isDemoMode) {
                         successCount += (speedMode === 'cyber' ? 15 : 1);
                         addLog(`✅ [Demo] ส่งสำเร็จ (${successCount})`);
-                        await new Promise(r => setTimeout(r, 250));
+                        await new Promise(r => setTimeout(r, 120));
                         continue;
                     }
 
@@ -1044,6 +1360,9 @@
             document.getElementById('startBtn').classList.remove('hidden');
             document.getElementById('stopBtn').classList.add('hidden');
             addLog('--- เสร็จสิ้นการทำงาน ---');
+            if (!shouldStop && typeof confetti === 'function') {
+                confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 }, colors: ['#1d4ed8', '#38bdf8', '#ffffff'] });
+            }
         }
 
         function stopSending() {

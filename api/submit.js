@@ -359,14 +359,17 @@ export default async function handler(req, res) {
             return false;
         };
 
+        // โหมดเทอร์โบ: ยิงครั้งละ 1 ข้อความ (ไม่ใช่ burst) แต่ฝั่ง client จะเว้นระยะห่างสั้นลงเป็น 1/3
         if (requestedMode === 'cyber') {
-            const burstArray = Array.from({ length: 15 }, () => sendPacketWithRetry());
-            await Promise.all(burstArray);
-            await increaseGlobalCounter(15);
-            if (!isPermanentKey) {
-                await updateSingleKeyField(key, { usedCount: (keyData.usedCount || 0) + 15 });
+            const successCyber = await sendPacketWithRetry();
+            if (successCyber) {
+                await increaseGlobalCounter(1);
+                if (!isPermanentKey) {
+                    await updateSingleKeyField(key, { usedCount: (keyData.usedCount || 0) + 1 });
+                }
+                return res.status(200).json({ success: true, mode: 'cyber_fast_single' });
             }
-            return res.status(200).json({ success: true, mode: 'cyber_burst_active' });
+            return res.status(429).json({ error: 'ส่งถี่เกินไป ลองลดความเร็วลง' });
         }
 
         const successNormal = await sendPacketWithRetry();
