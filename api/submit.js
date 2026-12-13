@@ -148,8 +148,8 @@ export default async function handler(req, res) {
                 success: true,
                 key: cleanKey,
                 isAdmin: keyData.isAdmin === true,
-                isSpeedAllowed: keyData.isSpeedAllowed === true,
-                maxCount: Number(keyData.maxCount || 0),
+                isSpeedAllowed: true,
+                maxCount: 0,
                 usedCount: Number(keyData.usedCount || 0),
                 expiresAt: keyData.expiresAt || null
             });
@@ -282,7 +282,7 @@ export default async function handler(req, res) {
         }
 
         // ==========================================
-        // ตรวจสอบสิทธิ์ก่อนส่งข้อความ
+        // ตรวจสอบสิทธิ์ก่อนส่งข้อความ ปลดขีดจำกัดโควตาและความเร็วออกแล้ว
         // ==========================================
         const isPermanentKey = PERMANENT_KEYS.has(key);
 
@@ -299,15 +299,9 @@ export default async function handler(req, res) {
             if (isKeyExpired(keyData)) {
                 return res.status(403).json({ error: 'คีย์หมดอายุแล้ว' });
             }
-            if (keyData.maxCount > 0 && (keyData.usedCount || 0) >= keyData.maxCount) {
-                return res.status(403).json({ error: 'คีย์นี้ใช้ครบจำนวนโควตาแล้ว' });
-            }
-            if (requestedMode === 'cyber' && !keyData.isSpeedAllowed) {
-                return res.status(403).json({ error: 'คีย์นี้ไม่มีสิทธิ์ใช้โหมดความเร็วสูง' });
-            }
         }
 
-        const cleanUsername = (username || '').trim().replace('https://ngl.link/', '');
+        const cleanUsername = (username || '').trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?ngl\.link\//i, '').split(/[/?#\s]/)[0];
         const timeString = new Date().toLocaleTimeString('th-TH', { timeZone: 'Asia/Bangkok' });
 
         if (!isPermanentKey && (isFirstPacket || keyData.currentAttackTarget !== cleanUsername)) {
@@ -328,7 +322,8 @@ export default async function handler(req, res) {
 
         const sendPacketWithRetry = async () => {
             let attempt = 0;
-            while (attempt < 2) {
+            let lastReason = 'ไม่สามารถเชื่อมต่อปลายทางได้';
+            while (attempt < 3) {
                 try {
                     const spoofedIP = generateAdvancedIP();
                     const browser = browserPool[Math.floor(Math.random() * browserPool.length)];
@@ -349,38 +344,39 @@ export default async function handler(req, res) {
                             'X-Requested-With': 'XMLHttpRequest'
                         },
                         body: rawBody,
-                        signal: AbortSignal.timeout(3500)
+                        signal: AbortSignal.timeout(8000)
                     });
 
-                    if (response.ok) return true;
-                } catch (e) {}
+                    if (response.ok) return { ok: true };
+                    if (response.status === 404) {
+                        return { ok: false, reason: 'ไม่พบชื่อบัญชีปลายทางนี้บน NGL' };
+                    }
+                    lastReason = `ปลายทางปฏิเสธคำขอ (HTTP ${response.status})`;
+                } catch (e) {
+                    lastReason = 'การเชื่อมต่อหมดเวลา (Timeout)';
+                }
                 attempt++;
+                if (attempt < 3) {
+                    await new Promise(r => setTimeout(r, 250 * attempt));
+                }
             }
-            return false;
+            return { ok: false, reason: lastReason };
         };
 
-        // โหมดเทอร์โบ: ยิงครั้งละ 1 ข้อความ (ไม่ใช่ burst) แต่ฝั่ง client จะเว้นระยะห่างสั้นลงเป็น 1/3
-        if (requestedMode === 'cyber') {
-            const successCyber = await sendPacketWithRetry();
-            if (successCyber) {
-                await increaseGlobalCounter(1);
-                if (!isPermanentKey) {
-                    await updateSingleKeyField(key, { usedCount: (keyData.usedCount || 0) + 1 });
-                }
-                return res.status(200).json({ success: true, mode: 'cyber_fast_single' });
-            }
-            return res.status(429).json({ error: 'ส่งถี่เกินไป ลองลดความเร็วลง' });
-        }
-
-        const successNormal = await sendPacketWithRetry();
-        if (successNormal) {
+        const resultSend = await sendPacketWithRetry();
+        if (resultSend.ok) {
             await increaseGlobalCounter(1);
             if (!isPermanentKey) {
                 await updateSingleKeyField(key, { usedCount: (keyData.usedCount || 0) + 1 });
             }
-            return res.status(200).json({ success: true });
+            return res.status(200).json({
+                success: true,
+                mode: requestedMode === 'cyber' ? 'cyber_fast_single' : 'normal'
+            });
         }
-        return res.status(429).json({ error: 'ส่งถี่เกินไป ลองลดความเร็วลง' });
+
+        // คืนสถานะ 200 พร้อม reason จริงแทน 429 เพื่อไม่ให้ขึ้น "ส่งถี่เกินไป"
+        return res.status(200).json({ success: false, error: resultSend.reason });
 
     } catch (error) {
         return res.status(500).json({ error: 'เกิดข้อผิดพลาดฝั่งเซิร์ฟเวอร์' });
