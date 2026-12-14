@@ -375,7 +375,7 @@
                 <label for="username" class="block text-xs font-bold text-blue-950 mb-1.5">ชื่อบัญชีปลายทาง</label>
                 <div class="flex items-center rounded-xl border-2 border-blue-200 bg-blue-50/50 overflow-hidden focus-within:border-blue-600 focus-within:bg-white transition-all">
                     <span class="bg-blue-700 px-3 py-2.5 text-xs font-mono font-bold text-white select-none shrink-0">ngl.link/</span>
-                    <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้ หรือวางลิงก์เต็มได้เลย..."
+                    <input type="text" id="username" placeholder="ใส่ชื่อผู้ใช้ (มี / ก็ใส่ได้) หรือวางลิงก์..."
                         oninput="checkSecretMenu(this.value)" onblur="normalizeUsernameInput()"
                         class="w-full px-3 py-2.5 bg-transparent text-blue-950 font-semibold text-sm focus:outline-none placeholder-blue-300">
                     <button type="button" onclick="pasteTo('username', true)" title="วางจากคลิปบอร์ด" class="px-2 py-2.5 text-[11px] font-bold text-blue-600 hover:bg-blue-100 cursor-pointer shrink-0">วาง</button>
@@ -420,7 +420,7 @@
                     </div>
                     <div id="delayZone" class="transition-opacity duration-200">
                         <label for="delay" class="block text-xs font-bold text-blue-950 mb-1.5">หน่วงเวลา (วินาที)</label>
-                        <input type="number" id="delay" value="1.0" min="0.1" step="0.1"
+                        <input type="number" id="delay" value="0.5" min="0" step="0.1"
                             class="w-full px-4 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/50 text-blue-800 text-center font-extrabold text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all">
                     </div>
                 </div>
@@ -703,16 +703,19 @@
             setTimeout(() => circle.remove(), 600);
         }
 
+        // รองรับชื่อที่มีเครื่องหมาย / (เช่น user/123 หรือ https://ngl.link/user/123)
         function parseTargetUsername(raw) {
             if (!raw) return '';
-            let val = raw.trim();
+            let val = raw.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
             val = val.replace(/^@+/, '');
             val = val.replace(/^https?:\/\//i, '');
             val = val.replace(/^www\./i, '');
             if (val.toLowerCase().startsWith('ngl.link/')) {
-                return val.slice('ngl.link/'.length).split(/[/?#\s]/)[0].trim();
+                val = val.slice('ngl.link/'.length);
             }
-            return val.split(/[/?#\s]/)[0].trim();
+            val = val.split(/[?#\s]/)[0];
+            val = val.replace(/^\/+|\/+$/g, '');
+            return val.trim();
         }
 
         function normalizeUsernameInput() {
@@ -868,8 +871,8 @@
                 if (response.ok && result.success) {
                     unlockAppWithKey(key, {
                         isAdmin: Boolean(result.isAdmin),
-                        isSpeedAllowed: Boolean(result.isSpeedAllowed),
-                        maxCount: Number(result.maxCount || 0),
+                        isSpeedAllowed: true,
+                        maxCount: 0,
                         usedCount: Number(result.usedCount || 0),
                         expiresAt: result.expiresAt || null
                     }, false);
@@ -891,15 +894,15 @@
         function enterDemoMode() {
             const key = document.getElementById('gateKeyInput').value.trim() || 'admin';
             cachedKeys = {
-                'VIP-001': { note: 'ลูกค้าตัวอย่าง', usedCount: 25, maxCount: 500, isSpeedAllowed: true, isAdmin: false, isBlasting: false, forceStopRequested: false, currentAttackTarget: 'user_test' },
-                'TEST-002': { note: 'ทดลองใช้', usedCount: 10, maxCount: 100, isSpeedAllowed: false, isAdmin: false, isBlasting: false, forceStopRequested: true, currentAttackTarget: '-' }
+                'VIP-001': { note: 'ลูกค้าตัวอย่าง', usedCount: 25, maxCount: 0, isSpeedAllowed: true, isAdmin: false, isBlasting: false, forceStopRequested: false, currentAttackTarget: 'user/test' },
+                'TEST-002': { note: 'ทดลองใช้', usedCount: 10, maxCount: 0, isSpeedAllowed: true, isAdmin: false, isBlasting: false, forceStopRequested: false, currentAttackTarget: '-' }
             };
             unlockAppWithKey(key, {
                 isAdmin: true,
                 isSpeedAllowed: true,
-                maxCount: 500,
+                maxCount: 0,
                 usedCount: 25,
-                expiresAt: new Date(Date.now() + 7 * 86400000).toISOString()
+                expiresAt: null
             }, true);
             showToast('เปิดโหมดตัวอย่างแล้ว (ข้อมูลจำลอง)', 'ℹ️');
         }
@@ -907,25 +910,19 @@
         function unlockAppWithKey(key, info, demo) {
             activeKey = key;
             isCurrentUserAdmin = info.isAdmin;
-            isCurrentUserTurboAllowed = info.isSpeedAllowed;
+            isCurrentUserTurboAllowed = true;
             isDemoMode = demo;
 
             try { localStorage.setItem('ngl_saved_key', key); } catch (e) {}
 
             document.getElementById('activeKeyBadge').textContent = key;
-            document.getElementById('keyQuotaText').textContent = info.maxCount > 0 ? `${info.usedCount} / ${info.maxCount}` : 'ไม่จำกัด';
+            document.getElementById('keyQuotaText').textContent = 'ไม่จำกัด';
             document.getElementById('keyExpiryText').textContent = info.expiresAt ? new Date(info.expiresAt).toLocaleDateString('th-TH') : 'ไม่มีกำหนด';
 
             const lockNote = document.getElementById('turboLockNote');
             const cyberBtn = document.getElementById('modeCyberBtn');
-            if (!isCurrentUserTurboAllowed) {
-                lockNote.classList.remove('hidden');
-                cyberBtn.textContent = '🔒 เทอร์โบ (×1000)';
-                switchSpeedMode('normal');
-            } else {
-                lockNote.classList.add('hidden');
-                cyberBtn.textContent = '⚡ เทอร์โบ (×1000)';
-            }
+            lockNote.classList.add('hidden');
+            cyberBtn.textContent = '⚡ เทอร์โบ (×1000)';
 
             document.getElementById('keyGateScreen').classList.add('hidden');
             document.getElementById('mainAppWidget').classList.remove('hidden');
@@ -989,10 +986,6 @@
         }
 
         function switchSpeedMode(mode) {
-            if (mode === 'cyber' && !isCurrentUserTurboAllowed) {
-                showToast('คีย์นี้ยังไม่มีสิทธิ์ใช้โหมดเทอร์โบ', '🔒');
-                return;
-            }
             speedMode = mode;
             const track = document.getElementById('modeTrack');
             const normalBtn = document.getElementById('modeNormalBtn');
@@ -1255,7 +1248,8 @@
             const username = document.getElementById('username').value.trim();
             const message = document.getElementById('message').value.trim();
             const count = parseInt(document.getElementById('count').value, 10) || 1;
-            const delayVal = (parseFloat(document.getElementById('delay').value) || 1.0) * 1000;
+            const rawDelay = parseFloat(document.getElementById('delay').value);
+            const delayVal = (!Number.isNaN(rawDelay) && rawDelay >= 0 ? rawDelay : 0.5) * 1000;
 
             if (!activeKey) {
                 showToast('กรุณายืนยันคีย์ก่อนใช้งาน', '🔒');
@@ -1280,7 +1274,8 @@
             let successCount = 0;
             let currentIndex = 0;
             const myMachineId = 'MCH_' + Math.random().toString(36).substring(2, 10).toUpperCase();
-            const CONCURRENCY_LIMIT = speedMode === 'cyber' ? 40 : 1;
+            // ปรับเป็น 3 เธรดในโหมดเทอร์โบเพื่อป้องกันปลายทางตอบ 404/บล็อกชั่วคราวเวลายิงพร้อมกัน
+            const CONCURRENCY_LIMIT = speedMode === 'cyber' ? 3 : 1;
 
             async function sendWorker() {
                 while (currentIndex < count && !shouldStop) {
@@ -1289,7 +1284,7 @@
                     updateProgressUI(taskIndex + 1, count);
 
                     if (isDemoMode) {
-                        successCount += (speedMode === 'cyber' ? 15 : 1);
+                        successCount += 1;
                         addLog(`✅ [Demo] ส่งสำเร็จ (${successCount})`);
                         await new Promise(r => setTimeout(r, 120));
                         continue;
@@ -1322,8 +1317,7 @@
                         }
 
                         if (response.ok && result.success) {
-                            const increment = speedMode === 'cyber' ? 15 : 1;
-                            successCount += increment;
+                            successCount += 1;
                             addLog(`✅ ส่งสำเร็จ (${successCount})`);
                         } else {
                             addLog(`❌ ส่งไม่สำเร็จ: ${result.error || 'ถูกปฏิเสธ'}`);
@@ -1336,8 +1330,9 @@
                         addLog('⚠️ การเชื่อมต่อขัดข้อง กำลังลองใหม่...');
                     }
 
-                    if (CONCURRENCY_LIMIT === 1 && delayVal > 0 && !shouldStop) {
-                        await new Promise(r => setTimeout(r, delayVal));
+                    if (delayVal > 0 && !shouldStop) {
+                        const waitTime = speedMode === 'cyber' ? Math.max(50, delayVal / 3) : delayVal;
+                        await new Promise(r => setTimeout(r, waitTime));
                     }
                 }
             }
